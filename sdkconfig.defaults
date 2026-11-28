@@ -1,0 +1,12 @@
+# Settings ESP-IDF starts from. After changing this file, delete
+# sdkconfig.esp32s3_wroom2_usb so the next build regenerates it.
+
+# ESP32-S3-WROOM-2: octal (OPI) flash, 8 MB used for now.
+CONFIG_ESPTOOLPY_OCT_FLASH=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+# printf / ESP_LOG output goes over the board's native USB port.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# PSRAM stays off until the exact module suffix is known.
+CONFIG_SPIRAM=n
