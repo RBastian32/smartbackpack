@@ -36,6 +36,10 @@ extern "C" void app_main(void)
             ESP_LOGI(TAG, "Found device at address 0x%02X", i);
         }
     }
+    
+    //setup config, and add it to the bus
+    //once we added to bus check that we found the right id
+    //if not throw and error and return
 
     i2c_device_config_t bme280_cfg{};
     bme280_cfg.dev_addr_length = I2C_ADDR_BIT_LEN_7;
@@ -53,12 +57,61 @@ extern "C" void app_main(void)
         ESP_LOGE(BME280_TAG, "ID read failed: %s", esp_err_to_name(result));
         return;
     }
+    
+    if(BME280id != 0x60)
+    {
+        ESP_LOGE(BME280_TAG, "Expected ID 0x60, got 0x%02X", BME280id);
+        return;
+    }
     else
     {
         ESP_LOGI(BME280_TAG, "ID CONFIRMED");
     }
-    if(BME280id != 0x60)
+
+    //reading the sensor
+
+    uint8_t cal_reg = 0x88;
+    uint8_t cal_bytes[6]{};
+    esp_err_t cal_result = i2c_master_transmit_receive(dev, &cal_reg, 1, cal_bytes, sizeof(cal_bytes), 100);
+
+    if(cal_result != ESP_OK)
     {
-        ESP_LOGE(BME280_TAG, "Expected ID 0x60, got 0x%02X", BME280id);
+        ESP_LOGE(BME280_TAG, "Calibration read failed: %s", esp_err_to_name(cal_result));
+        return;
     }
+    
+    ESP_LOG_BUFFER_HEX(BME280_TAG, cal_bytes, sizeof(cal_bytes));
+
+    uint16_t dig_T1 = (cal_bytes[1] << 8) | cal_bytes[0];
+    int16_t dig_T2 = static_cast<int16_t>((cal_bytes[3] << 8) | cal_bytes[2]);
+    int16_t dig_T3 = static_cast<int16_t>((cal_bytes[5] << 8) | cal_bytes[4]);
+
+    //trigger 1 measurement
+    uint8_t ctrl_meas_write[] = {0xF4, 0b00100001};
+    esp_err_t write_result = i2c_master_transmit(dev, ctrl_meas_write, sizeof(ctrl_meas_write), 100);
+
+    if(write_result != ESP_OK)
+    {
+        ESP_LOGE(BME280_TAG, "write failed: %s", esp_err_to_name(write_result));
+        return;
+    }
+    
+    //wait for measurement to complete
+    vTaskDelay(pdMS_TO_TICKS(20));
+    //read the temperature register
+    uint8_t temp_reg = 0xFA;
+    uint8_t temp_bytes[3]{};
+    esp_err_t temp_result = i2c_master_transmit_receive(dev, &temp_reg, 1, temp_bytes, sizeof(temp_bytes), 100);
+    if(temp_result != ESP_OK)
+    {
+        ESP_LOGE(BME280_TAG, "Temperature read failed: %s", esp_err_to_name(temp_result));
+        return;
+    }
+    ESP_LOG_BUFFER_HEX(BME280_TAG, temp_bytes, sizeof(temp_bytes));
+    uint32_t raw_temp = (static_cast<uint32_t>(temp_bytes[0]) << 12) | (static_cast<uint32_t>(temp_bytes[1]) << 4) | (static_cast<uint32_t>(temp_bytes[2]) >> 4);
+    
+
+
+
+
 }
