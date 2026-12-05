@@ -10,6 +10,8 @@ public:
     
     bool process(int sample, int64_t time_us);
     int last_interval_ms() const { return _last_interval_ms; }
+    int peak() const { return _peak; }
+    int trough() const { return _trough; }
 
 private:
     int64_t _last_beat_us = -1;
@@ -19,11 +21,14 @@ private:
     // replaced by adaptive cycle max/min thresholds
     //int _lowthreshold; 
     //int _highthreshold;
-    int _cycle_max = -1;
-    int _cycle_min = 4097;
+    //adaptive cycle showed better performance than fixed thresholds
+    // still haveing problems with outliers, trying 2s blocks now
+    int _block_max = -1;
+    int _block_min = 4097;
     bool _learning = true;
-    int64_t _learning_start_us = -1;
+    int64_t _block_start_us = -1;
     int _outlier_count = 0;
     int _peak = 0;
     int _trough = 0;
+    void end_block();
 };
