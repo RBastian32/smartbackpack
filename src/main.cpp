@@ -1,4 +1,3 @@
-// Smart Backpack firmware: ESP-IDF, written in C++.
 #include <cstdio>
 #include "freertos/FreeRTOS.h"
 #include "esp_log.h"           // to figure out whos talking
@@ -8,17 +7,26 @@
 #include "LSM6DSOX.hpp"
 #include "LIS3MDL.hpp"
 #include "INA219.hpp"
+#include "BootButton.hpp"
+#include "esp_timer.h"
+#include "SerialCommands.hpp"
+#include <unistd.h>
+#include "GPS.hpp"
+#include "pulse_monitor.hpp"
 
 
 i2c_master_bus_config_t cfg{};         // defailt configuration for the I2C bus
 i2c_master_bus_handle_t bus = nullptr; // handle to the I2C bus
+
 
 static const char *TAG = "backpack";
 static const char *BME280_TAG = "BME280";
 static const char *LSM6DSOX_TAG = "LSM6DSOX";
 static const char *LIS3MDL_TAG = "LIS3MDL";
 static const char *INA219_TAG = "INA219";
-
+static const char *BOOT_BUTTON_TAG = "BOOT_BUTTON";
+static const char *SERIAL_COMMAND_TAG = "SERIAL_COMMAND";
+//static const char *GPS_TAG = "GPS"; ended up doing this in the gps.cpp file
 
 static void bme280_task(void *context)
 {
@@ -83,11 +91,17 @@ static void ina219_task(void *context)
     }
 }
 
-// ESP-IDF calls app_main() once after the chip starts, like main() in a
-// desktop program. `extern "C"` lets the SDK, which is written in C, find it.
+
 extern "C" void app_main(void)
 {
-    // Your startup code goes here.
+    //terminal getting impossible to read, going to set it to warning and error only mode for now
+    esp_log_level_set("BME280", ESP_LOG_WARN);
+    esp_log_level_set("LSM6DSOX", ESP_LOG_WARN);
+    esp_log_level_set("LIS3MDL", ESP_LOG_WARN);
+    esp_log_level_set("INA219", ESP_LOG_WARN);
+    esp_log_level_set("GPS", ESP_LOG_WARN);
+
+
     // loop from address 0x08 to 0x77 and print out the addresses of any devices that respond to a ping
 
     cfg.sda_io_num = GPIO_NUM_8; // Set the SDA pin to GPIO 8
@@ -149,7 +163,7 @@ extern "C" void app_main(void)
         ESP_LOGE(LSM6DSOX_TAG, "Failed to create LSM6DSOX task");
     }
 
-    //initalize LIS3MDL sensor
+    // initalize LIS3MDL sensor
     static LIS3MDL lis3mdl_sensor;
     esp_err_t lis3mdl_result = lis3mdl_sensor.init(bus);
     if (lis3mdl_result != ESP_OK)
@@ -171,20 +185,108 @@ extern "C" void app_main(void)
     // Initialize INA219 sensor
     static INA219 ina219_sensor;
     const esp_err_t ina219_init_result = ina219_sensor.init(bus);
-    if(ina219_init_result != ESP_OK){
-        ESP_LOGE(TAG, "Failed to initialize INA219 sensor");
+    if (ina219_init_result != ESP_OK)
+    {
+        ESP_LOGE(INA219_TAG, "Failed to initialize INA219 sensor");
         return;
     }
     else
     {
-        ESP_LOGI(TAG, "INA219 sensor initialized successfully");
+        ESP_LOGI(INA219_TAG, "INA219 sensor initialized successfully");
     }
     // Start the INA219 task
     BaseType_t ina219_task_result = xTaskCreate(ina219_task, "ina219_task", 4096, &ina219_sensor, 1, nullptr);
     if (ina219_task_result != pdPASS)
     {
-        ESP_LOGE(TAG, "Failed to create INA219 task");
+        ESP_LOGE(INA219_TAG, "Failed to create INA219 task");
     }
 
+    // Initialize Boot Button
+    static BootButton boot_button;
+    esp_err_t boot_button_result = boot_button.init();
+    if (boot_button_result != ESP_OK)
+    {
+        ESP_LOGE(BOOT_BUTTON_TAG, "Failed to initialize Boot Button");
+        return;
+    }
+    else
+    {
+        ESP_LOGI(BOOT_BUTTON_TAG, "Boot Button initialized successfully");
+    }
+    bool was_pressed = boot_button.is_pressed();
+    bool candidate_pressed = was_pressed;
+    int64_t chanted_at_us = esp_timer_get_time();
+    GPS gps;
+    const esp_err_t gps_init_result = gps.init();
     
+    //set up the pulse monitor
+    static PulseMonitor pulse_monitor;
+    bool pulse_sampling_started = false;
+    uint64_t last_pulse_report = esp_timer_get_time();
+    int raw_adc = 0;
+    bool pulse_plot = false;
+    int64_t last_pulse_plot_us = 0;
+    if(pulse_monitor.init() == ESP_OK && pulse_monitor.read_pulse(raw_adc) == ESP_OK)
+    {
+        ESP_LOGI("PulseMonitor", "Pulse monitor initialized successfully, raw ADC value: %d", raw_adc);
+        pulse_sampling_started = pulse_monitor.start_sampling() == ESP_OK;
+    }
+    else
+    {
+        ESP_LOGE("PulseMonitor", "Failed to initialize Pulse monitor");
+    }
+    
+    while (true)
+    {
+        const int64_t now_us = esp_timer_get_time();
+        const bool pressed = boot_button.is_pressed();
+        if (pressed != candidate_pressed)
+        {
+            candidate_pressed = pressed;
+            chanted_at_us = now_us;
+        }
+        if (candidate_pressed != was_pressed && (now_us - chanted_at_us) > 35000)
+        {
+            was_pressed = candidate_pressed;
+            if (was_pressed)
+            {
+                ESP_LOGI(BOOT_BUTTON_TAG, "BOOT press detected");
+            }
+        }
+        char key{};
+        const ssize_t bytes_read = read(STDIN_FILENO, &key, 1);
+        if (bytes_read == 1 && decode_command(key) != SerialCommand::None)
+        {
+            ESP_LOGI(SERIAL_COMMAND_TAG, "Received command: %c", key);
+            // Handle the command as needed
+            if (decode_command(key) == SerialCommand::ReadPulse)
+            {
+                pulse_plot = !pulse_plot;
+            }
+        }
+
+        if (gps_init_result == ESP_OK)
+        {
+            gps.read();
+        }
+
+        if(pulse_sampling_started && pulse_plot && now_us - last_pulse_plot_us >= 20000)
+        {
+            std::printf("Signal: %d\n", pulse_monitor.average_raw());
+            last_pulse_plot_us = now_us;
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(10)); // Delay for 100ms to avoid busy looping
+
+        if(pulse_sampling_started && now_us - last_pulse_report > 1000000){
+            auto sample_count = pulse_monitor.take_sample_count();
+            auto longest_gap_us = pulse_monitor.take_longest_gap_us();
+            if(!pulse_plot)
+            {
+                ESP_LOGI("PulseMonitor", "Pulse samples in the last second: %u", sample_count);
+                ESP_LOGI("PulseMonitor", "Longest gap between samples: %u us", longest_gap_us);
+            }
+            last_pulse_report = now_us;
+        }
+    }
 }

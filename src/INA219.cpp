@@ -55,6 +55,11 @@ esp_err_t INA219::read(){
     const int16_t shunt_count = static_cast<int16_t>((shunt_data[0] << 8) | shunt_data[1]);
     const float shunt_voltage = shunt_count * 0.01f; // Each count represents 10 uV
     ESP_LOGI(TAG, "Shunt voltage: %.3f mV", shunt_voltage);
+    constexpr float shunt_resistance_ohms = 0.1f; 
+    const float current_ma = shunt_voltage / shunt_resistance_ohms; // Convert to mA
+    const float power_mw = bus_voltage * current_ma; // Power in mW
+    ESP_LOGI(TAG, "Power: %.3f mW", power_mw);
+    ESP_LOGI(TAG, "Current: %.3f mA", current_ma);
 
     return ESP_OK;
 }
