@@ -1,0 +1,212 @@
+I (106) esp_image: segment 5: paddr=00054230 vaddr=600fe000 sizeESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403784e2
+  #0  0x403784e2 in esp_cpu_wait_for_intr at /Users/skipbastian/.platformio/packages/framework-espidf/components/esp_hw_support/cpu.c:64
+
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x159c
+load:0x403c8700,len:0xc80
+load:0x403cb700,len:0x2f54
+entry 0x403c8908
+I (32) boot: ESP-IDF 5.5.0 2nd stage bootloader
+I (32) boot: compile time Dec  5 2026 15:42:50
+I (32) boot: Multicore bootloader
+I (33) boot: chip revision: v0.1
+I (33) boot: efuse block revision: v1.2
+I (33) boot.esp32s3: Boot SPI Speed : 80MHz
+I (33) boot.esp32s3: SPI Mode       : SLOW READ
+I (33) boot.esp32s3: SPI Flash Size : 8MB
+I (33) boot: Enabling RNG early entropy source...
+I (34) boot: Partition Table:
+I (34) boot: ## Label            Usage          Type ST Offset   Length
+I (34) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (34) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (35) boot:  2 factory          factory app      00 00 00010000 00100000
+I (35) boot: End of partition table
+I (35) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0de54h ( 56916) map
+I (49) esp_image: segment 1: paddr=0001de7c vaddr=3fc94800 size=0219ch (  8604) load
+I (52) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=22fd0h (143312) map
+I (86) esp_image: segment 3: paddr=00042ff8 vaddr=3fc9699c size=00aa8h (  2728) load
+I (87) esp_image: segment 4: paddr=00043aa8 vaddr=40374000 size=10780h ( 67456) load
+I (106) esp_image: segment 5: paddr=00054230 vaddr=600fe000 size=00020h (    32) load
+I (113) boot: Loaded app from partition at offset 0x10000
+I (113) boot: Disabling RNG early entropy source...
+I (115) MSPI Timing: Flash timing tuning index: 5
+I (115) cpu_start: Multicore app
+I (124) cpu_start: Pro cpu start user code
+I (124) cpu_start: cpu freq: 160000000 Hz
+I (124) app_init: Application information:
+I (124) app_init: Project name:     smart_backpack
+I (124) app_init: App version:      bdd6884-dirty
+I (124) app_init: Compile time:     Dec  5 2026 15:41:50
+I (124) app_init: ELF file SHA256:  3d43ce69e...
+I (125) app_init: ESP-IDF:          5.5.0
+I (125) efuse_init: Min chip rev:     v0.0
+I (125) efuse_init: Max chip rev:     v0.99 
+I (125) efuse_init: Chip rev:         v0.1
+I (125) heap_init: Initializing. RAM available for dynamic allocation:
+I (125) heap_init: At 3FC97E50 len 000518C0 (326 KiB): RAM
+I (126) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (126) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (126) heap_init: At 600FE020 len 00001FC8 (7 KiB): RTCRAM
+I (127) spi_flash: detected chip: mxic (opi)
+I (127) spi_flash: flash io: opi_dtr
+W (127) spi_flash: Detected size(32768k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+I (128) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (128) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (129) main_task: Started on CPU0
+I (139) main_task: Calling app_main()
+I (139) backpack: Found device at address 0x1C
+I (149) backpack: Found device at address 0x40
+I (159) backpack: Found device at address 0x6A
+I (159) backpack: Found device at address 0x77
+I (169) BOOT_BUTTON: Boot Button initialized successfully
+I (169) PulseMonitor: Pulse monitor initialized successfully, raw ADC value: 2132
+I (1189) PULSE_MONITOR: Beats: 0(no interval)
+I (2189) PULSE_MONITOR: Beats: 0(no interval)
+I (3199) PULSE_MONITOR: Pulse interval: 706 ms, Beats: 2
+I (3199) PULSE_MONITOR: BPM: 0
+I (4209) PULSE_MONITOR: Pulse interval: 744 ms, Beats: 1
+I (4209) PULSE_MONITOR: BPM: 0
+I (5219) PULSE_MONITOR: Pulse interval: 806 ms, Beats: 1
+I (5219) PULSE_MONITOR: BPM: 0
+I (6229) PULSE_MONITOR: Pulse interval: 806 ms, Beats: 0
+I (6229) PULSE_MONITOR: BPM: 0
+I (7239) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 1
+I (7239) PULSE_MONITOR: BPM: 0
+I (8249) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (8249) PULSE_MONITOR: BPM: 0
+I (9259) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (9259) PULSE_MONITOR: BPM: 0
+I (10269) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (10269) PULSE_MONITOR: BPM: 0
+I (11279) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (11279) PULSE_MONITOR: BPM: 0
+I (12289) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (12289) PULSE_MONITOR: BPM: 0
+I (13299) PULSE_MONITOR: Pulse interval: 1590 ms, Beats: 0
+I (13299) PULSE_MONITOR: BPM: 0
+I (14309) PULSE_MONITOR: Pulse interval: 402 ms, Beats: 2
+I (14309) PULSE_MONITOR: BPM: 80
+I (15319) PULSE_MONITOR: Pulse interval: 1066 ms, Beats: 1
+I (15319) PULSE_MONITOR: BPM: 74
+I (16329) PULSE_MONITOR: Pulse interval: 717 ms, Beats: 1
+I (16329) PULSE_MONITOR: BPM: 74
+I (17339) PULSE_MONITOR: Pulse interval: 717 ms, Beats: 0
+I (17339) PULSE_MONITOR: BPM: 74
+I (18349) PULSE_MONITOR: Pulse interval: 717 ms, Beats: 0
+I (18349) PULSE_MONITOR: BPM: 74
+I (19359) PULSE_MONITOR: Pulse interval: 2858 ms, Beats: 1
+I (19359) PULSE_MONITOR: BPM: 74
+I (20369) PULSE_MONITOR: Pulse interval: 2858 ms, Beats: 0
+I (20369) PULSE_MONITOR: BPM: 74
+I (21369) PULSE_MONITOR: Pulse interval: 2100 ms, Beats: 1
+I (21369) PULSE_MONITOR: BPM: 74
+I (22369) PULSE_MONITOR: Pulse interval: 746 ms, Beats: 2
+I (22369) PULSE_MONITOR: BPM: 81
+I (23379) PULSE_MONITOR: Pulse interval: 698 ms, Beats: 1
+I (23379) PULSE_MONITOR: BPM: 81
+I (24389) PULSE_MONITOR: Pulse interval: 720 ms, Beats: 2
+I (24389) PULSE_MONITOR: BPM: 83
+I (25399) PULSE_MONITOR: Pulse interval: 726 ms, Beats: 1
+I (25399) PULSE_MONITOR: BPM: 83
+I (26409) PULSE_MONITOR: Pulse interval: 710 ms, Beats: 1
+I (26409) PULSE_MONITOR: BPM: 84
+I (27419) PULSE_MONITOR: Pulse interval: 724 ms, Beats: 2
+I (27419) PULSE_MONITOR: BPM: 83
+I (28429) PULSE_MONITOR: Pulse interval: 710 ms, Beats: 1
+I (28429) PULSE_MONITOR: BPM: 84
+I (29439) PULSE_MONITOR: Pulse interval: 685 ms, Beats: 2
+I (29439) PULSE_MONITOR: BPM: 85
+I (30449) PULSE_MONITOR: Pulse interval: 700 ms, Beats: 1
+I (30449) PULSE_MONITOR: BPM: 85
+I (31459) PULSE_MONITOR: Pulse interval: 670 ms, Beats: 2
+I (31459) PULSE_MONITOR: BPM: 87
+I (32469) PULSE_MONITOR: Pulse interval: 698 ms, Beats: 1
+I (32469) PULSE_MONITOR: BPM: 85
+I (33479) PULSE_MONITOR: Pulse interval: 719 ms, Beats: 1
+I (33479) PULSE_MONITOR: BPM: 85
+I (34489) PULSE_MONITOR: Pulse interval: 1384 ms, Beats: 1
+I (34489) PULSE_MONITOR: BPM: 84
+I (35499) PULSE_MONITOR: Pulse interval: 636 ms, Beats: 2
+I (35499) PULSE_MONITOR: BPM: 85
+I (36509) PULSE_MONITOR: Pulse interval: 667 ms, Beats: 1
+I (36509) PULSE_MONITOR: BPM: 89
+I (37519) PULSE_MONITOR: Pulse interval: 624 ms, Beats: 2
+I (37519) PULSE_MONITOR: BPM: 94
+I (38529) PULSE_MONITOR: Pulse interval: 641 ms, Beats: 1
+I (38529) PULSE_MONITOR: BPM: 93
+I (39539) PULSE_MONITOR: Pulse interval: 603 ms, Beats: 2
+I (39539) PULSE_MONITOR: BPM: 96
+I (40549) PULSE_MONITOR: Pulse interval: 595 ms, Beats: 2
+I (40549) PULSE_MONITOR: BPM: 100
+I (41559) PULSE_MONITOR: Pulse interval: 606 ms, Beats: 1
+I (41559) PULSE_MONITOR: BPM: 100
+I (42569) PULSE_MONITOR: Pulse interval: 624 ms, Beats: 2
+I (42569) PULSE_MONITOR: BPM: 100
+I (43569) PULSE_MONITOR: Pulse interval: 608 ms, Beats: 2
+I (43569) PULSE_MONITOR: BPM: 99
+I (44579) PULSE_MONITOR: Pulse interval: 608 ms, Beats: 0
+I (44579) PULSE_MONITOR: BPM: 99
+I (45579) PULSE_MONITOR: Pulse interval: 1720 ms, Beats: 1
+I (45579) PULSE_MONITOR: BPM: 98
+I (46589) PULSE_MONITOR: Pulse interval: 565 ms, Beats: 2
+I (46589) PULSE_MONITOR: BPM: 103
+I (47599) PULSE_MONITOR: Pulse interval: 547 ms, Beats: 2
+I (47599) PULSE_MONITOR: BPM: 106
+I (48609) PULSE_MONITOR: Pulse interval: 564 ms, Beats: 2
+I (48609) PULSE_MONITOR: BPM: 109
+I (49619) PULSE_MONITOR: Pulse interval: 570 ms, Beats: 2
+I (49619) PULSE_MONITOR: BPM: 106
+I (50629) PULSE_MONITOR: Pulse interval: 597 ms, Beats: 1
+I (50629) PULSE_MONITOR: BPM: 105
+I (51639) PULSE_MONITOR: Pulse interval: 568 ms, Beats: 2
+I (51639) PULSE_MONITOR: BPM: 105
+I (52649) PULSE_MONITOR: Pulse interval: 568 ms, Beats: 0
+I (52649) PULSE_MONITOR: BPM: 105
+I (53659) PULSE_MONITOR: Pulse interval: 1711 ms, Beats: 1
+I (53659) PULSE_MONITOR: BPM: 105
+I (54669) PULSE_MONITOR: Pulse interval: 1120 ms, Beats: 1
+I (54669) PULSE_MONITOR: BPM: 100
+I (55679) PULSE_MONITOR: Pulse interval: 555 ms, Beats: 2
+I (55679) PULSE_MONITOR: BPM: 105
+I (56689) PULSE_MONITOR: Pulse interval: 1074 ms, Beats: 1
+I (56689) PULSE_MONITOR: BPM: 55
+I (57699) PULSE_MONITOR: Pulse interval: 1058 ms, Beats: 1
+I (57699) PULSE_MONITOR: BPM: 56
+I (58709) PULSE_MONITOR: Pulse interval: 490 ms, Beats: 2
+I (58709) PULSE_MONITOR: BPM: 108
+I (59719) PULSE_MONITOR: Pulse interval: 512 ms, Beats: 2
+I (59719) PULSE_MONITOR: BPM: 117
+I (60729) PULSE_MONITOR: Pulse interval: 554 ms, Beats: 2
+I (60729) PULSE_MONITOR: BPM: 117
+I (61739) PULSE_MONITOR: Pulse interval: 600 ms, Beats: 1
+I (61739) PULSE_MONITOR: BPM: 114
+I (62749) PULSE_MONITOR: Pulse interval: 600 ms, Beats: 0
+I (62749) PULSE_MONITOR: BPM: 114
+I (63759) PULSE_MONITOR: Pulse interval: 2636 ms, Beats: 1
+I (63759) PULSE_MONITOR: BPM: 114
+I (64769) PULSE_MONITOR: Pulse interval: 660 ms, Beats: 1
+I (64769) PULSE_MONITOR: BPM: 108
+I (65779) PULSE_MONITOR: Pulse interval: 684 ms, Beats: 2
+I (65779) PULSE_MONITOR: BPM: 90
+I (66789) PULSE_MONITOR: Pulse interval: 678 ms, Beats: 1
+I (66789) PULSE_MONITOR: BPM: 88
+I (67799) PULSE_MONITOR: Pulse interval: 665 ms, Beats: 1
+I (67799) PULSE_MONITOR: BPM: 88
+I (68809) PULSE_MONITOR: Pulse interval: 665 ms, Beats: 0
+I (68809) PULSE_MONITOR: BPM: 88
+I (69819) PULSE_MONITOR: Pulse interval: 665 ms, Beats: 0
+I (69819) PULSE_MONITOR: BPM: 88
+I (70829) PULSE_MONITOR: Pulse interval: 564 ms, Beats: 2
+I (70829) PULSE_MONITOR: BPM: 88
+I (71839) PULSE_MONITOR: Pulse interval: 583 ms, Beats: 1
+I (71839) PULSE_MONITOR: BPM: 90
+I (72849) PULSE_MONITOR: Pulse interval: 621 ms, Beats: 2
+I (72849) PULSE_MONITOR: BPM: 100
+I (73859) PULSE_MONITOR: Pulse interval: 678 ms, Beats: 1
+I (73859) PULSE_MONITOR: BPM: 100

@@ -43,6 +43,14 @@ bool BeatDetector::process(int sample, int64_t time_us)
                 if (_last_beat_us != -1)
                 {
                     _last_interval_ms = static_cast<int>((time_us - _last_beat_us) / 1000);
+                    if (_last_interval_ms >= 300 && _last_interval_ms <= 2000)
+                    {
+
+                        _last_values[_next_value_index] = _last_interval_ms;
+                        _next_value_index = (_next_value_index + 1) % 5;
+                        if (_current_value_count < 5)
+                            _current_value_count++;
+                    }
                 }
                 _in_beat = true;
                 _last_beat_us = time_us;
@@ -88,4 +96,18 @@ void BeatDetector::end_block()
         _peak = (3 * _peak + _block_max) / 4;
         _trough = (3 * _trough + _block_min) / 4;
     }
+}
+
+int BeatDetector::bpm() const
+{
+    if (_current_value_count < 5)
+    {
+        return 0;
+    }
+    std::array<int, 5> intervals = _last_values;
+    // sort intervals to remove outliers
+    std::sort(intervals.begin(), intervals.end());
+    // take the middle element
+    const int median_interval = intervals[2];
+    return 60000 / median_interval;
 }

@@ -27,6 +27,7 @@ static const char *INA219_TAG = "INA219";
 static const char *BOOT_BUTTON_TAG = "BOOT_BUTTON";
 static const char *SERIAL_COMMAND_TAG = "SERIAL_COMMAND";
 //static const char *GPS_TAG = "GPS"; ended up doing this in the gps.cpp file
+static const char *PULSE_MONITOR_TAG = "PULSE_MONITOR";
 
 static void bme280_task(void *context)
 {
@@ -281,10 +282,19 @@ extern "C" void app_main(void)
         if(pulse_sampling_started && now_us - last_pulse_report > 1000000){
             auto sample_count = pulse_monitor.take_sample_count();
             auto longest_gap_us = pulse_monitor.take_longest_gap_us();
+            const unsigned beats = pulse_monitor.take_beats();
+            const int interval = pulse_monitor.interval_ms();
             if(!pulse_plot)
             {
-                ESP_LOGI("PulseMonitor", "Pulse samples in the last second: %u", sample_count);
-                ESP_LOGI("PulseMonitor", "Longest gap between samples: %u us", longest_gap_us);
+                if(interval > 0)
+                {
+                    ESP_LOGI(PULSE_MONITOR_TAG, "Pulse interval: %d ms, Beats: %u", interval, beats);
+                    ESP_LOGI(PULSE_MONITOR_TAG, "BPM: %d", pulse_monitor.bpm());
+                }
+                else
+                {
+                    ESP_LOGI(PULSE_MONITOR_TAG, "Beats: %u(no interval)", beats);
+                }
             }
             last_pulse_report = now_us;
         }

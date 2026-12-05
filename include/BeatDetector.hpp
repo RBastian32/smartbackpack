@@ -1,5 +1,8 @@
 #pragma once
 #include <cstdint>
+#include <array>
+#include <cstddef>
+
 
 
 
@@ -12,6 +15,7 @@ public:
     int last_interval_ms() const { return _last_interval_ms; }
     int peak() const { return _peak; }
     int trough() const { return _trough; }
+    int bpm() const;
 
 private:
     int64_t _last_beat_us = -1;
@@ -31,4 +35,7 @@ private:
     int _peak = 0;
     int _trough = 0;
     void end_block();
+    std::array<int, 5> _last_values = {0};
+    std::size_t _next_value_index = 0;
+    int _current_value_count = 0;
 };
