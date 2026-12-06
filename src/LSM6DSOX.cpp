@@ -55,6 +55,7 @@ esp_err_t LSM6DSOX::read()
     esp_err_t read_result = i2c_master_transmit_receive(_dev, &motion_reg, 1, motion_data, sizeof(motion_data), 100);
     if (read_result != ESP_OK) {
         ESP_LOGE("LSM6DSOX", "Failed to read motion status register");
+        _reading.valid = false;
         return read_result;
     }
     int16_t x_raw  = static_cast<int16_t>(motion_data[6] | motion_data[7] << 8);
@@ -66,5 +67,16 @@ esp_err_t LSM6DSOX::read()
     int16_t gz_raw = static_cast<int16_t>(motion_data[4] | motion_data[5] << 8);
     ESP_LOGI("LSM6DSOX", "Accelerometer data - X: %.6f g, Y: %.6f g, Z: %.6f g", x_raw * g_per_count, y_raw * g_per_count, z_raw * g_per_count);
     ESP_LOGI("LSM6DSOX", "Gyroscope data - X: %.6f dps, Y: %.6f dps, Z: %.6f dps", gx_raw * dps_per_count, gy_raw * dps_per_count, gz_raw * dps_per_count);
+    //put the readings into the _reading struct
+    _reading.accel_x = x_raw * g_per_count;
+    _reading.accel_y = y_raw * g_per_count;
+    _reading.accel_z = z_raw * g_per_count;
+    _reading.gyro_x = gx_raw * dps_per_count;
+    _reading.gyro_y = gy_raw * dps_per_count;
+    _reading.gyro_z = gz_raw * dps_per_count;
+    _reading.valid = true;
+
     return ESP_OK;
 }
+
+

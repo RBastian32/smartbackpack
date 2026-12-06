@@ -13,6 +13,10 @@
 #include <unistd.h>
 #include "GPS.hpp"
 #include "pulse_monitor.hpp"
+#include "SecurityMonitor.hpp"
+#include <atomic>
+#include "AlarmBuzzer.hpp"
+#include "LockActuator.hpp"
 
 
 i2c_master_bus_config_t cfg{};         // defailt configuration for the I2C bus
@@ -28,6 +32,29 @@ static const char *BOOT_BUTTON_TAG = "BOOT_BUTTON";
 static const char *SERIAL_COMMAND_TAG = "SERIAL_COMMAND";
 //static const char *GPS_TAG = "GPS"; ended up doing this in the gps.cpp file
 static const char *PULSE_MONITOR_TAG = "PULSE_MONITOR";
+static const char *SECURITY_MONITOR_TAG = "SECURITY_MONITOR";
+static const char *LOCK_ACTUATOR_TAG = "LOCK_ACTUATOR";
+static const char *ALARM_BUZZER_TAG = "ALARM_BUZZER";
+
+struct security_context{
+    LSM6DSOX* imu = nullptr;
+    SecurityMonitor monitor;
+    std::atomic<bool> arm_request{false};
+    std::atomic<bool> reset{false};
+    std::atomic<SecurityStatus> status{SecurityStatus::disarmed};
+};
+
+static const char* status_name(SecurityStatus status)
+{
+    switch (status)
+    {
+        case SecurityStatus::disarmed: return "DISARMED";
+        case SecurityStatus::arming: return "ARMING";
+        case SecurityStatus::armed: return "ARMED";
+        case SecurityStatus::alarm: return "ALARM";
+        default: return "unknown";
+    }
+}
 
 static void bme280_task(void *context)
 {
@@ -51,16 +78,31 @@ static void bme280_task(void *context)
 }
 static void lsm6dsox_task(void *context)
 {
-    auto sensor = static_cast<LSM6DSOX *>(context);
+    auto security = static_cast<security_context *>(context);
     TickType_t last_wake = xTaskGetTickCount();
-    while (true)
+    while(true)
     {
-        esp_err_t read_result = sensor->read();
-        if (read_result != ESP_OK)
+        const int64_t now_ms = esp_timer_get_time() / 1000; // current time in milliseconds
+        if(security->arm_request.exchange(false))
+        {
+            security->monitor.arm(now_ms);
+        }
+        if(security->reset.exchange(false))
+        {
+            security->monitor.reset();
+        }
+        esp_err_t read_result = security->imu->read();
+        
+        if(read_result == ESP_OK)
+        {
+            security->monitor.update(security->imu->get_reading(), now_ms);
+        }
+        else
         {
             ESP_LOGE(LSM6DSOX_TAG, "Failed to read LSM6DSOX sensor: %s", esp_err_to_name(read_result));
         }
-        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(200)); // delay for 200 milliseconds between readings
+        security->status.store(security->monitor.state());
+        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(20)); // delay for 20 milliseconds between readings
     }
 }
 static void lis3mdl_task(void *context)
@@ -157,8 +199,11 @@ extern "C" void app_main(void)
     {
         ESP_LOGI(LSM6DSOX_TAG, "LSM6DSOX sensor initialized successfully");
     }
+
     // Start the LSM6DSOX task
-    BaseType_t imu_task_result = xTaskCreate(lsm6dsox_task, "lsm6dsox_task", 4096, &lsm6dsox_sensor, 1, nullptr);
+    static security_context security;
+    security.imu = &lsm6dsox_sensor;
+    BaseType_t imu_task_result = xTaskCreate(lsm6dsox_task, "lsm6dsox_task", 4096, &security, 1, nullptr);
     if (imu_task_result != pdPASS)
     {
         ESP_LOGE(LSM6DSOX_TAG, "Failed to create LSM6DSOX task");
@@ -214,6 +259,8 @@ extern "C" void app_main(void)
     {
         ESP_LOGI(BOOT_BUTTON_TAG, "Boot Button initialized successfully");
     }
+
+    // Initialize Boot Button state variables
     bool was_pressed = boot_button.is_pressed();
     bool candidate_pressed = was_pressed;
     int64_t chanted_at_us = esp_timer_get_time();
@@ -236,10 +283,57 @@ extern "C" void app_main(void)
     {
         ESP_LOGE("PulseMonitor", "Failed to initialize Pulse monitor");
     }
+
+    //set up Lock Actuator
+    static LockActuator lock_actuator;
+    esp_err_t lock_actuator_result = lock_actuator.init();
+    if (lock_actuator_result != ESP_OK)
+    {
+        ESP_LOGE(LOCK_ACTUATOR_TAG, "Failed to initialize Lock Actuator");
+    }
+    else
+    {
+        ESP_LOGI(LOCK_ACTUATOR_TAG, "Lock Actuator initialized successfully");
+    }
     
+    //set up Alarm Buzzer
+    static AlarmBuzzer alarm_buzzer;
+    esp_err_t alarm_buzzer_result = alarm_buzzer.init();
+    if (alarm_buzzer_result != ESP_OK)
+    {
+        ESP_LOGE(ALARM_BUZZER_TAG, "Failed to initialize Alarm Buzzer");
+    }
+    else
+    {
+        ESP_LOGI(ALARM_BUZZER_TAG, "Alarm Buzzer initialized successfully");
+    }
+
+    // Main loop
+    SecurityStatus last_state = SecurityStatus::disarmed;
     while (true)
     {
         const int64_t now_us = esp_timer_get_time();
+        lock_actuator.update(now_us);
+
+        const SecurityStatus current_state = security.status.load();
+        if(last_state != current_state)
+        {
+            ESP_LOGI(SECURITY_MONITOR_TAG, "Security state changed: %s -> %s", status_name(last_state),  status_name(current_state));
+            const bool was_locked = last_state != SecurityStatus::disarmed;
+            const bool now_locked = current_state != SecurityStatus::disarmed;
+            if(now_locked && !was_locked)
+            {
+                lock_actuator.lock(now_us);
+                ESP_LOGI(LOCK_ACTUATOR_TAG, "Lock Actuator locked");
+            }
+            else if(!now_locked && was_locked)
+            {
+                lock_actuator.unlock(now_us);
+                ESP_LOGI(LOCK_ACTUATOR_TAG, "Lock Actuator unlocked");
+            }
+            alarm_buzzer.set(current_state == SecurityStatus::alarm);
+            last_state = current_state;
+        }
         const bool pressed = boot_button.is_pressed();
         if (pressed != candidate_pressed)
         {
@@ -252,6 +346,14 @@ extern "C" void app_main(void)
             if (was_pressed)
             {
                 ESP_LOGI(BOOT_BUTTON_TAG, "BOOT press detected");
+                if(security.status.load() == SecurityStatus::disarmed)
+                {
+                    security.arm_request = true;
+                }
+                else
+                {
+                    security.reset = true;
+                }
             }
         }
         char key{};
@@ -263,6 +365,14 @@ extern "C" void app_main(void)
             if (decode_command(key) == SerialCommand::ReadPulse)
             {
                 pulse_plot = !pulse_plot;
+            }
+            if(decode_command(key) == SerialCommand::Arm)
+            {
+                security.arm_request = true;
+            }
+            if(decode_command(key) == SerialCommand::Disarm)
+            {
+                security.reset = true;
             }
         }
 
