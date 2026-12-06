@@ -54,8 +54,8 @@ esp_err_t INA226::read()
     err = read_reg(REG_SHUNT, raw_shunt);
     if (err != ESP_OK) return err;
 
-    _bus_V = raw_bus * 0.00125f;                                       // 1.25 mV per count, no shift
-    const float shunt_mV = static_cast<int16_t>(raw_shunt) * 0.0025f;  // 2.5 uV per count, signed
+    _bus_V = raw_bus * 0.00125f;                                    
+    const float shunt_mV = static_cast<int16_t>(raw_shunt) * 0.0025f;  
     _current_mA = shunt_mV / SHUNT_OHMS;
     _power_mW = _bus_V * _current_mA;
     ESP_LOGI(TAG, "%.3f V  %.1f mA  %.1f mW", _bus_V, _current_mA, _power_mW);

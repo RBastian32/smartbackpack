@@ -27,6 +27,6 @@ private:
     static constexpr uint8_t REG_MFG_ID = 0xFE;
     static constexpr uint8_t REG_DIE_ID = 0xFF;
     static constexpr uint16_t CONFIG_AVG16 = 0x4527;
-    static constexpr float SHUNT_OHMS = 0.1;
+    static constexpr float SHUNT_OHMS = 0.01;
     i2c_master_dev_handle_t _dev = nullptr;
 };

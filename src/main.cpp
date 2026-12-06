@@ -6,7 +6,8 @@
 #include "freertos/task.h" // for scheduled readings
 #include "LSM6DSOX.hpp"
 #include "LIS3MDL.hpp"
-#include "INA219.hpp"
+//#include "INA219.hpp"
+#include "INA226.hpp"
 #include "BootButton.hpp"
 #include "esp_timer.h"
 #include "SerialCommands.hpp"
@@ -17,6 +18,8 @@
 #include <atomic>
 #include "AlarmBuzzer.hpp"
 #include "LockActuator.hpp"
+#include "ST7735.hpp"
+#include <cstdio>
 
 
 i2c_master_bus_config_t cfg{};         // defailt configuration for the I2C bus
@@ -27,13 +30,15 @@ static const char *TAG = "backpack";
 static const char *BME280_TAG = "BME280";
 static const char *LSM6DSOX_TAG = "LSM6DSOX";
 static const char *LIS3MDL_TAG = "LIS3MDL";
-static const char *INA219_TAG = "INA219";
+//static const char *INA219_TAG = "INA219";
+static const char *INA226_TAG = "INA226";
 static const char *BOOT_BUTTON_TAG = "BOOT_BUTTON";
 static const char *SERIAL_COMMAND_TAG = "SERIAL_COMMAND";
 //static const char *GPS_TAG = "GPS"; ended up doing this in the gps.cpp file
 static const char *PULSE_MONITOR_TAG = "PULSE_MONITOR";
 static const char *SECURITY_MONITOR_TAG = "SECURITY_MONITOR";
 static const char *LOCK_ACTUATOR_TAG = "LOCK_ACTUATOR";
+static const char *ST7735_TAG = "ST7735";
 static const char *ALARM_BUZZER_TAG = "ALARM_BUZZER";
 
 struct security_context{
@@ -42,6 +47,13 @@ struct security_context{
     std::atomic<bool> arm_request{false};
     std::atomic<bool> reset{false};
     std::atomic<SecurityStatus> status{SecurityStatus::disarmed};
+};
+
+struct display_context{
+    ST7735* lcd = nullptr;
+    INA226* power = nullptr;
+    bool power_ok = false;
+    security_context* security = nullptr;
 };
 
 static const char* status_name(SecurityStatus status)
@@ -119,18 +131,77 @@ static void lis3mdl_task(void *context)
         xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(200)); // delay for 200 milliseconds between readings
     }
 }
-static void ina219_task(void *context)
+// static void ina219_task(void *context)
+// {
+//     auto sensor = static_cast<INA219 *>(context);
+//     TickType_t last_wake = xTaskGetTickCount();
+//     while (true)
+//     {
+//         esp_err_t read_result = sensor->read();
+//         if (read_result != ESP_OK)
+//         {
+//             ESP_LOGE(INA219_TAG, "Failed to read INA219 sensor: %s", esp_err_to_name(read_result));
+//         }
+//         xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(200)); // delay for 200 milliseconds between readings
+//     }
+// }
+static void ina226_task(void *context)
 {
-    auto sensor = static_cast<INA219 *>(context);
+    auto sensor = static_cast<INA226 *>(context);
     TickType_t last_wake = xTaskGetTickCount();
     while (true)
     {
         esp_err_t read_result = sensor->read();
         if (read_result != ESP_OK)
         {
-            ESP_LOGE(INA219_TAG, "Failed to read INA219 sensor: %s", esp_err_to_name(read_result));
+            ESP_LOGE(INA226_TAG, "Failed to read INA226: %s", esp_err_to_name(read_result));
         }
-        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(200)); // delay for 200 milliseconds between readings
+        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(1000)); // one reading per second
+    }
+}
+
+//lcd display task
+static void display_task(void *context)
+{
+    auto ctx = static_cast<display_context *>(context);
+    ST7735& lcd = *ctx->lcd;
+    const uint16_t CYAN = ST7735::rgb(0, 200, 255);
+    const uint16_t GREY = ST7735::rgb(120, 120, 120);
+
+    // Labels that never change: draw once.
+    lcd.fill_screen(ST7735::BLACK);
+    lcd.draw_text(4, 2, "SMART BACKPACK", CYAN, ST7735::BLACK, 1);
+    lcd.fill_rect(0, 12, ST7735::WIDTH, 1, GREY);
+    lcd.draw_text(4, 18, "POWER (INA226)", GREY, ST7735::BLACK, 1);
+    lcd.draw_text(4, 98, "SECURITY", GREY, ST7735::BLACK, 1);
+
+    char line[16];
+    while (true)
+    {
+        if (ctx->power_ok)
+        {
+            // Fixed-width formats ("%7.2f") so each new value fully covers the old one.
+            snprintf(line, sizeof(line), "%7.2f V ", ctx->power->bus_voltage_V());
+            lcd.draw_text(4, 30, line, ST7735::WHITE, ST7735::BLACK, 2);
+            snprintf(line, sizeof(line), "%7.1f mA", ctx->power->current_mA());
+            lcd.draw_text(4, 50, line, ST7735::WHITE, ST7735::BLACK, 2);
+            snprintf(line, sizeof(line), "%7.0f mW", ctx->power->power_mW());
+            lcd.draw_text(4, 70, line, ST7735::WHITE, ST7735::BLACK, 2);
+        }
+        else
+        {
+            lcd.draw_text(4, 30, "MISSING", ST7735::rgb(255, 80, 80), ST7735::BLACK, 2);
+        }
+
+        const SecurityStatus state = ctx->security->status.load();
+        uint16_t color = ST7735::rgb(0, 220, 0);                                   // disarmed: green
+        if (state == SecurityStatus::arming) color = ST7735::rgb(255, 200, 0);    // yellow
+        if (state == SecurityStatus::armed)  color = CYAN;
+        if (state == SecurityStatus::alarm)  color = ST7735::rgb(255, 40, 40);    // red
+        snprintf(line, sizeof(line), "%-9s", status_name(state));                // pad to 9 chars
+        lcd.draw_text(4, 108, line, color, ST7735::BLACK, 2);
+
+        vTaskDelay(pdMS_TO_TICKS(500));   // refresh twice a second
     }
 }
 
@@ -141,7 +212,7 @@ extern "C" void app_main(void)
     esp_log_level_set("BME280", ESP_LOG_WARN);
     esp_log_level_set("LSM6DSOX", ESP_LOG_WARN);
     esp_log_level_set("LIS3MDL", ESP_LOG_WARN);
-    esp_log_level_set("INA219", ESP_LOG_WARN);
+    //esp_log_level_set("INA219", ESP_LOG_WARN);
     esp_log_level_set("GPS", ESP_LOG_WARN);
 
 
@@ -229,22 +300,60 @@ extern "C" void app_main(void)
     }
 
     // Initialize INA219 sensor
-    static INA219 ina219_sensor;
-    const esp_err_t ina219_init_result = ina219_sensor.init(bus);
-    if (ina219_init_result != ESP_OK)
+    // static INA219 ina219_sensor;
+    // const esp_err_t ina219_init_result = ina219_sensor.init(bus);
+    // if (ina219_init_result != ESP_OK)
+    // {
+    //     ESP_LOGE(INA219_TAG, "Failed to initialize INA219 sensor");
+    //     return;
+    // }
+    // else
+    // {
+    //     ESP_LOGI(INA219_TAG, "INA219 sensor initialized successfully");
+    // }
+    // // Start the INA219 task
+    // BaseType_t ina219_task_result = xTaskCreate(ina219_task, "ina219_task", 4096, &ina219_sensor, 1, nullptr);
+    // if (ina219_task_result != pdPASS)
+    // {
+    //     ESP_LOGE(INA219_TAG, "Failed to create INA219 task");
+    // }
+
+    // Initialize INA226 power sensor (partner's power system).
+    // No return on failure: a missing power sensor must not stop the security system.
+    static INA226 ina226_sensor;
+    const esp_err_t ina226_init_result = ina226_sensor.init(bus);
+    if (ina226_init_result != ESP_OK)
     {
-        ESP_LOGE(INA219_TAG, "Failed to initialize INA219 sensor");
-        return;
+        ESP_LOGE(INA226_TAG, "Failed to initialize INA226: %s", esp_err_to_name(ina226_init_result));
     }
     else
     {
-        ESP_LOGI(INA219_TAG, "INA219 sensor initialized successfully");
+        ESP_LOGI(INA226_TAG, "INA226 initialized successfully");
+        BaseType_t ina226_task_result = xTaskCreate(ina226_task, "ina226_task", 4096, &ina226_sensor, 1, nullptr);
+        if (ina226_task_result != pdPASS)
+        {
+            ESP_LOGE(INA226_TAG, "Failed to create INA226 task");
+        }
     }
-    // Start the INA219 task
-    BaseType_t ina219_task_result = xTaskCreate(ina219_task, "ina219_task", 4096, &ina219_sensor, 1, nullptr);
-    if (ina219_task_result != pdPASS)
+
+     // Initialize LCD and start the display task. No return on failure.
+    static ST7735 lcd;
+    const esp_err_t lcd_result = lcd.init();
+    if (lcd_result != ESP_OK)
     {
-        ESP_LOGE(INA219_TAG, "Failed to create INA219 task");
+        ESP_LOGE(ST7735_TAG, "Failed to initialize LCD: %s", esp_err_to_name(lcd_result));
+    }
+    else
+    {
+        static display_context display;
+        display.lcd = &lcd;
+        display.power = &ina226_sensor;
+        display.power_ok = (ina226_init_result == ESP_OK);
+        display.security = &security;
+        if (xTaskCreate(display_task, "display_task", 4096, &display, 1, nullptr) != pdPASS)
+        {
+            ESP_LOGE(ST7735_TAG, "Failed to create display task");
+        }
     }
 
     // Initialize Boot Button
