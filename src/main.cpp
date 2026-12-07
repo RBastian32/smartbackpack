@@ -518,7 +518,7 @@ extern "C" void app_main(void)
             }
             else std::printf("Failed to read environmental sensor data\n");
             std::printf("Acceleration: X: %.2f g, Y: %.2f g, Z: %.2f g\n", accel.accel_x, accel.accel_y, accel.accel_z);
-            std::printf("MAG: X: %.2f, Y: %.2f, Z: %.2f\n", lis3mdl_sensor.x_gauss(), lis3mdl_sensor.y_gauss(), lis3mdl_sensor.z_gauss()    );
+            std::printf("MAG: X: %.2f gauss, Y: %.2f gauss, Z: %.2f gauss\n", lis3mdl_sensor.x_gauss(), lis3mdl_sensor.y_gauss(), lis3mdl_sensor.z_gauss()    );
             std::printf("GPS: Has Fix: %s\n", gps.has_fix() ? "Yes" : "No");
             if(gps.has_fix())
             {
