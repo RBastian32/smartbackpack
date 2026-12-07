@@ -29,11 +29,13 @@ private:
     void command(uint8_t cmd, const uint8_t* data = nullptr, size_t len = 0);
     void send_data(const uint8_t* data, size_t len);
     void set_window(int x0, int y0, int x1, int y1);
+    void draw_char(int x, int y, char c, uint16_t fg, uint16_t bg, int scale = 1);
     static constexpr gpio_num_t PIN_MOSI = GPIO_NUM_11;
     static constexpr gpio_num_t PIN_SCLK = GPIO_NUM_12;
     static constexpr gpio_num_t PIN_CS = GPIO_NUM_10;
     static constexpr gpio_num_t PIN_DC = GPIO_NUM_4;
     static constexpr gpio_num_t PIN_RST = GPIO_NUM_5;
     static constexpr int SPI_HZ = 10000000; // 10 MHz
+    static constexpr int MAX_SCALE = 4;
     spi_device_handle_t _spi = nullptr;
 };

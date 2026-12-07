@@ -2,6 +2,8 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "glcdfont.c" // adafruit GFX library 5x7 font
+
 
 
 static const char* TAG = "ST7735";
@@ -148,5 +150,37 @@ void ST7735::fill_rect(int x, int y, int width, int height, uint16_t color)
 
 void ST7735::draw_text(int x, int y, const char* text, uint16_t fg, uint16_t bg, int scale)
 {
+    while(*text != '\0')
+    {
+        draw_char(x, y, *text, fg, bg, scale);
+        x += 6 * scale; // Move to the next character position scaled
+        text++;
+    }
+}
+
+void ST7735::draw_char(int x, int y, char c, uint16_t fg, uint16_t bg, int scale)
+{
+    if(scale < 1) scale = 1;
+    if(scale > MAX_SCALE) scale = MAX_SCALE;
+    const int char_width = 6 * scale;
+    const int char_height = 8 * scale;
+    if(x + char_width > WIDTH || y + char_height > HEIGHT) return;
+    set_window(x, y, x + char_width - 1, y + char_height - 1);
+    const uint8_t* glyph = &font[static_cast<uint8_t>(c) * 5];
+    uint8_t line[6 * MAX_SCALE * 2]; 
+    for(int sy = 0; sy < char_height; sy++)
+    {
+        const int row = sy / scale;
+        for(int sx = 0; sx < char_width; sx++)
+        {
+            const int col = sx / scale;
+            bool on = (col < 5) && ((glyph[col] >> row) & 1);
+            uint16_t color = on ? fg : bg;
+            line[sx * 2] = color >> 8;
+            line[sx * 2 + 1] = color & 0xFF;
+        }
+        send_data(line, char_width * 2);
+    }
+
 
 }
