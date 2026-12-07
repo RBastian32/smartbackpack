@@ -62,6 +62,9 @@ esp_err_t LIS3MDL::read()
     int16_t y_row = (int16_t)(data[3] << 8 | data[2]);
     int16_t z_row = (int16_t)(data[5] << 8 | data[4]);
     constexpr float counts_per_gauss = 6842.0f;
+    _x_gauss = x_row / counts_per_gauss;
+    _y_gauss = y_row / counts_per_gauss;
+    _z_gauss = z_row / counts_per_gauss;
     ESP_LOGI(TAG, "Magnetometer readings: X: %.2f gauss, Y: %.2f gauss, Z: %.2f gauss",
              x_row / counts_per_gauss,
              y_row / counts_per_gauss,

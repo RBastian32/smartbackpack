@@ -172,6 +172,7 @@ BME280Readings BME280::read(){
     //ESP_LOGI(BME280_TAG, "Humidity: %.2f %%", humidity_rh);
     sample.humidity_rh_percent = humidity_rh;
     sample.status = ESP_OK;
+    _last_readings = sample;
     return sample;
 }
 

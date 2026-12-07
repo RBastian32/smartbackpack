@@ -214,6 +214,10 @@ extern "C" void app_main(void)
     esp_log_level_set("LIS3MDL", ESP_LOG_WARN);
     //esp_log_level_set("INA219", ESP_LOG_WARN);
     esp_log_level_set("GPS", ESP_LOG_WARN);
+    esp_log_level_set("ST7735", ESP_LOG_WARN);
+    esp_log_level_set("INA219", ESP_LOG_WARN);
+    esp_log_level_set("SECURITY_MONITOR", ESP_LOG_WARN);
+    esp_log_level_set("PULSE_MONITOR", ESP_LOG_WARN);
 
 
     // loop from address 0x08 to 0x77 and print out the addresses of any devices that respond to a ping
@@ -383,6 +387,8 @@ extern "C" void app_main(void)
     int raw_adc = 0;
     bool pulse_plot = false;
     int64_t last_pulse_plot_us = 0;
+    int64_t last_summary_us = esp_timer_get_time();
+
     if(pulse_monitor.init() == ESP_OK && pulse_monitor.read_pulse(raw_adc) == ESP_OK)
     {
         ESP_LOGI("PulseMonitor", "Pulse monitor initialized successfully, raw ADC value: %d", raw_adc);
@@ -497,6 +503,37 @@ extern "C" void app_main(void)
         }
 
         vTaskDelay(pdMS_TO_TICKS(10)); // Delay for 100ms to avoid busy looping
+        if(!pulse_plot && now_us - last_summary_us >= 1000000)
+        {
+            last_summary_us = now_us;
+            const BME280Readings env = sensor.last_readings();
+            const IMUReading accel = lsm6dsox_sensor.get_reading();
+            std::printf("\n---- %lld s | %s ----\n", now_us / 1000000, status_name(security.status.load()));
+            if(env.status == ESP_OK)
+            {
+                std::printf("Temperature: %.2f C, Pressure: %.2f hPa, Humidity: %.2f %%\n",
+                            env.temperature_celsius,
+                            env.pressure_pa / 100.0,
+                            env.humidity_rh_percent);
+            }
+            else std::printf("Failed to read environmental sensor data\n");
+            std::printf("Acceleration: X: %.2f g, Y: %.2f g, Z: %.2f g\n", accel.accel_x, accel.accel_y, accel.accel_z);
+            std::printf("MAG: X: %.2f, Y: %.2f, Z: %.2f\n", lis3mdl_sensor.x_gauss(), lis3mdl_sensor.y_gauss(), lis3mdl_sensor.z_gauss()    );
+            std::printf("GPS: Has Fix: %s\n", gps.has_fix() ? "Yes" : "No");
+            if(gps.has_fix())
+            {
+                std::printf("GPS: Latitude: %.6f, Longitude: %.6f\n", gps.latitude(), gps.longitude());
+            }
+            std::printf("PULSE: BPM: %d, Interval: %d ms\n", pulse_monitor.bpm(), pulse_monitor.interval_ms());
+            if(ina226_init_result == ESP_OK)
+            {
+                std::printf("INA226: Bus Voltage: %.2f V, Current: %.1f mA, Power: %.0lf mW\n", ina226_sensor.bus_voltage_V(), ina226_sensor.current_mA(), ina226_sensor.power_mW());
+            }
+            else std::printf("Failed to read INA226 sensor data\n");
+        }
+            
+
+        
 
         if(pulse_sampling_started && now_us - last_pulse_report > 1000000){
             auto sample_count = pulse_monitor.take_sample_count();
