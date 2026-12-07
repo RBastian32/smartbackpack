@@ -122,7 +122,28 @@ void ST7735::fill_screen(uint16_t color)
 
 void ST7735::fill_rect(int x, int y, int width, int height, uint16_t color)
 {
-
+    if(x + width > WIDTH)
+    {
+        width = WIDTH - x;
+    }
+    if(y + height > HEIGHT)
+    {
+        height = HEIGHT - y;
+    }
+    if(width <= 0 || height <= 0) return;
+    set_window(x, y, x + width - 1, y + height - 1);
+    uint8_t hi = color >> 8;
+    uint8_t lo = color & 0xFF;
+    uint8_t row[WIDTH * 2];
+    for(int i = 0; i < width ; i++)
+    {
+        row[i * 2] = hi;
+        row[i * 2 + 1] = lo;
+    }
+    for(int i = 0; i < height; i++)
+    {
+        send_data(row, width * 2);
+    }
 }
 
 void ST7735::draw_text(int x, int y, const char* text, uint16_t fg, uint16_t bg, int scale)

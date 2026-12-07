@@ -13,7 +13,13 @@ public:
     static constexpr int HEIGHT = 128;
     static constexpr uint16_t BLACK = 0x0000;
     static constexpr uint16_t WHITE = 0xFFFF;
-    static constexpr uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) {return WHITE;}
+    static constexpr uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) 
+    {
+        r &= 0xF8; 
+        g &= 0xFC; 
+        b &= 0xF8; //redundant but ehh, ensures 5-6-5 bit alignment for RGB565 format
+        return static_cast<uint16_t>((r << 8) | (g << 3) | (b >> 3)); // <- that shift already throws out bottom 3 bits
+    }
     esp_err_t init();
     void fill_screen(uint16_t color);
     void fill_rect(int x, int y, int width, int height, uint16_t color);
