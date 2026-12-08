@@ -7,3 +7,17 @@ sdkconfig.*
 !sdkconfig.defaults
 managed_components/
 dependencies.lock
+
+# local tutor/tooling files (not part of the project)
+AGENTS.md
+LEARNING_GUIDE.md
+archive/
+open-herdr.command
+pio
+.vscode/
+
+# compiled host tests
+host_test/replay
+host_test/synthetic
+host_test/security_test
+*~

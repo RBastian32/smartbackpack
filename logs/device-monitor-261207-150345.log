@@ -1,0 +1,4923 @@
+I (111) esp_image: segment 4: paddr=0005a534 vaddr=40380c4c sizeESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037944a
+  #0  0x4037944a in esp_cpu_wait_for_intr at /Users/skipbastian/.platformio/packages/framework-espidf/components/esp_hw_support/cpu.c:64
+
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x159c
+load:0x403c8700,len:0xc80
+load:0x403cb700,len:0x2f54
+entry 0x403c8908
+I (32) boot: ESP-IDF 5.5.0 2nd stage bootloader
+I (32) boot: compile time Dec  7 2026 13:38:49
+I (32) boot: Multicore bootloader
+I (33) boot: chip revision: v0.1
+I (33) boot: efuse block revision: v1.2
+I (33) boot.esp32s3: Boot SPI Speed : 80MHz
+I (33) boot.esp32s3: SPI Mode       : SLOW READ
+I (33) boot.esp32s3: SPI Flash Size : 8MB
+I (33) boot: Enabling RNG early entropy source...
+I (34) boot: Partition Table:
+I (34) boot: ## Label            Usage          Type ST Offset   Length
+I (34) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (34) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (35) boot:  2 factory          factory app      00 00 00010000 00100000
+I (35) boot: End of partition table
+I (35) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=10640h ( 67136) map
+I (52) esp_image: segment 1: paddr=00020668 vaddr=3fc96700 size=02d5ch ( 11612) load
+I (55) esp_image: segment 2: paddr=000233cc vaddr=40374000 size=0cc4ch ( 52300) load
+I (70) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=2a50ch (173324) map
+I (111) esp_image: segment 4: paddr=0005a534 vaddr=40380c4c size=05a8ch ( 23180) load
+I (118) esp_image: segment 5: paddr=0005ffc8 vaddr=600fe000 size=00020h (    32) load
+I (125) boot: Loaded app from partition at offset 0x10000
+I (125) boot: Disabling RNG early entropy source...
+I (127) MSPI Timing: Flash timing tuning index: 5
+I (127) cpu_start: Multicore app
+I (136) cpu_start: Pro cpu start user code
+I (136) cpu_start: cpu freq: 160000000 Hz
+I (136) app_init: Application information:
+I (136) app_init: Project name:     smart_backpack
+I (136) app_init: App version:      ecec0a6-dirty
+I (137) app_init: Compile time:     Dec  7 2026 15:03:29
+I (137) app_init: ELF file SHA256:  1f8586314...
+I (137) app_init: ESP-IDF:          5.5.0
+I (137) efuse_init: Min chip rev:     v0.0
+I (137) efuse_init: Max chip rev:     v0.99 
+I (137) efuse_init: Chip rev:         v0.1
+I (138) heap_init: Initializing. RAM available for dynamic allocation:
+I (138) heap_init: At 3FC99F08 len 0004F808 (318 KiB): RAM
+I (138) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (138) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (138) heap_init: At 600FE020 len 00001FC8 (7 KiB): RTCRAM
+I (139) spi_flash: detected chip: mxic (opi)
+I (139) spi_flash: flash io: opi_dtr
+W (139) spi_flash: Detected size(32768k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+I (140) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (141) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (141) main_task: Started on CPU0
+I (151) main_task: Calling app_main()
+I (151) backpack: Found device at address 0x1C
+I (171) backpack: Found device at address 0x6A
+I (171) backpack: Found device at address 0x77
+I (181) INA226: Device added to I2C bus successfully
+E (181) i2c.master: I2C transaction unexpected nack detected
+E (181) i2c.master: s_i2c_synchronous_transaction(945): I2C transaction failed
+E (181) i2c.master: i2c_master_transmit_receive(1248): I2C transaction failed
+E (181) INA226: Failed to read manufacturer ID: ESP_ERR_INVALID_STATE
+E (181) INA226: Failed to initialize INA226: ESP_ERR_INVALID_STATE
+I (811) BOOT_BUTTON: Boot Button initialized successfully
+I (811) PulseMonitor: Pulse monitor initialized successfully, raw ADC value: 1996
+I (811) LOCK_ACTUATOR: Lock Actuator initialized successfully
+I (811) ALARM_BUZZER: Alarm Buzzer initialized successfully
+
+---- 1 s | DISARMED ----
+Temperature: 22.76 C, Pressure: 1001.19 hPa, Humidity: 45.82 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 0 ms
+Failed to read INA226 sensor data
+
+---- 2 s | DISARMED ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.77 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 0 ms
+Failed to read INA226 sensor data
+
+---- 3 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.79 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 0 ms
+Failed to read INA226 sensor data
+
+---- 4 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.74 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 440 ms
+Failed to read INA226 sensor data
+
+---- 5 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.21 hPa, Humidity: 45.65 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 571 ms
+Failed to read INA226 sensor data
+
+---- 6 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.62 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 0, Interval: 908 ms
+Failed to read INA226 sensor data
+
+---- 7 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.17 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 736 ms
+Failed to read INA226 sensor data
+
+---- 8 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 485 ms
+Failed to read INA226 sensor data
+
+---- 9 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 774 ms
+Failed to read INA226 sensor data
+
+---- 10 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 406 ms
+Failed to read INA226 sensor data
+
+---- 11 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.15 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 1168 ms
+Failed to read INA226 sensor data
+
+---- 12 s | DISARMED ----
+Temperature: 22.76 C, Pressure: 1001.19 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 63, Interval: 1294 ms
+Failed to read INA226 sensor data
+
+---- 13 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.17 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 63, Interval: 429 ms
+Failed to read INA226 sensor data
+
+---- 14 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.21 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 729 ms
+Failed to read INA226 sensor data
+
+---- 15 s | DISARMED ----
+Temperature: 22.76 C, Pressure: 1001.16 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 82, Interval: 460 ms
+Failed to read INA226 sensor data
+
+---- 16 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.17 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 82, Interval: 497 ms
+Failed to read INA226 sensor data
+
+---- 17 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.19 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 82, Interval: 742 ms
+Failed to read INA226 sensor data
+
+---- 18 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.19 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 573 ms
+Failed to read INA226 sensor data
+
+---- 19 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 1811 ms
+Failed to read INA226 sensor data
+I (20511) BOOT_BUTTON: BOOT press detected
+I (20541) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (20541) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 20 s | ARMING ----
+Temperature: 22.76 C, Pressure: 1001.16 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 472 ms
+Failed to read INA226 sensor data
+
+---- 21 s | ARMING ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 90, Interval: 801 ms
+Failed to read INA226 sensor data
+
+---- 22 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 90, Interval: 538 ms
+Failed to read INA226 sensor data
+
+---- 23 s | ARMING ----
+Temperature: 22.75 C, Pressure: 1001.19 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 470 ms
+Failed to read INA226 sensor data
+
+---- 24 s | ARMING ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1251 ms
+Failed to read INA226 sensor data
+I (25541) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 25 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1251 ms
+Failed to read INA226 sensor data
+
+---- 26 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.15 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1552 ms
+Failed to read INA226 sensor data
+
+---- 27 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.16 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1618 ms
+Failed to read INA226 sensor data
+
+---- 28 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 496 ms
+Failed to read INA226 sensor data
+
+---- 29 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 873 ms
+Failed to read INA226 sensor data
+
+---- 30 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.10 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 76, Interval: 786 ms
+Failed to read INA226 sensor data
+
+---- 31 s | ARMED ----
+Temperature: 22.77 C, Pressure: 1001.15 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 78, Interval: 769 ms
+Failed to read INA226 sensor data
+
+---- 32 s | ARMED ----
+Temperature: 22.76 C, Pressure: 1001.13 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 76, Interval: 1574 ms
+Failed to read INA226 sensor data
+
+---- 33 s | ARMED ----
+Temperature: 22.77 C, Pressure: 1001.21 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 1056 ms
+Failed to read INA226 sensor data
+I (34191) BOOT_BUTTON: BOOT press detected
+I (34221) SECURITY_MONITOR: Security state changed: ARMED -> DISARMED
+I (34221) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 34 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 78, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 35 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 504 ms
+Failed to read INA226 sensor data
+
+---- 36 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 420 ms
+Failed to read INA226 sensor data
+
+---- 37 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 847 ms
+Failed to read INA226 sensor data
+I (38201) BOOT_BUTTON: BOOT press detected
+I (38221) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (38221) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 38 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 542 ms
+Failed to read INA226 sensor data
+
+---- 39 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 418 ms
+Failed to read INA226 sensor data
+
+---- 40 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 532 ms
+Failed to read INA226 sensor data
+
+---- 41 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.09 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 426 ms
+Failed to read INA226 sensor data
+
+---- 42 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 1131 ms
+Failed to read INA226 sensor data
+I (43221) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 43 s | ARMED ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 402 ms
+Failed to read INA226 sensor data
+I (44591) BOOT_BUTTON: BOOT press detected
+I (44621) SECURITY_MONITOR: Security state changed: ARMED -> DISARMED
+I (44621) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 44 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 140, Interval: 426 ms
+Failed to read INA226 sensor data
+
+---- 45 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 846 ms
+Failed to read INA226 sensor data
+
+---- 46 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 444 ms
+Failed to read INA226 sensor data
+
+---- 47 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 421 ms
+Failed to read INA226 sensor data
+
+---- 48 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 421 ms
+Failed to read INA226 sensor data
+
+---- 49 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 716 ms
+Failed to read INA226 sensor data
+
+---- 50 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.11 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 999 ms
+Failed to read INA226 sensor data
+
+---- 51 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.14 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 999 ms
+Failed to read INA226 sensor data
+
+---- 52 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.09 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 1591 ms
+Failed to read INA226 sensor data
+
+---- 53 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 480 ms
+Failed to read INA226 sensor data
+
+---- 54 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.09 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 1556 ms
+Failed to read INA226 sensor data
+
+---- 55 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 42, Interval: 1397 ms
+Failed to read INA226 sensor data
+I (56391) BOOT_BUTTON: BOOT press detected
+I (56421) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (56421) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 56 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 478 ms
+Failed to read INA226 sensor data
+
+---- 57 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 587 ms
+Failed to read INA226 sensor data
+
+---- 58 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.16 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 926 ms
+Failed to read INA226 sensor data
+
+---- 59 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.21 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 591 ms
+Failed to read INA226 sensor data
+I (59991) BOOT_BUTTON: BOOT press detected
+I (60021) SECURITY_MONITOR: Security state changed: ARMING -> DISARMED
+I (60021) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 60 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.67 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 1319 ms
+Failed to read INA226 sensor data
+
+---- 61 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.16 hPa, Humidity: 45.70 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 484 ms
+Failed to read INA226 sensor data
+
+---- 62 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.70 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1250 ms
+Failed to read INA226 sensor data
+
+---- 63 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1250 ms
+Failed to read INA226 sensor data
+
+---- 64 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 65 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 511 ms
+Failed to read INA226 sensor data
+
+---- 66 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.63 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 511 ms
+Failed to read INA226 sensor data
+
+---- 67 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 1610 ms
+Failed to read INA226 sensor data
+I (68031) BOOT_BUTTON: BOOT press detected
+I (68061) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (68061) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 68 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.16 hPa, Humidity: 45.58 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 1610 ms
+Failed to read INA226 sensor data
+
+---- 69 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.57 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 464 ms
+Failed to read INA226 sensor data
+
+---- 70 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 65, Interval: 464 ms
+Failed to read INA226 sensor data
+
+---- 71 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.65 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 586 ms
+Failed to read INA226 sensor data
+
+---- 72 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.16 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 428 ms
+Failed to read INA226 sensor data
+I (73061) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 73 s | ARMED ----
+Temperature: 22.77 C, Pressure: 1001.15 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 596 ms
+Failed to read INA226 sensor data
+I (74141) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 74 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 75 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 409 ms
+Failed to read INA226 sensor data
+I (76441) BOOT_BUTTON: BOOT press detected
+I (76461) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (76461) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 76 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 478 ms
+Failed to read INA226 sensor data
+I (77371) BOOT_BUTTON: BOOT press detected
+I (77401) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (77401) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 77 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 78 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 794 ms
+Failed to read INA226 sensor data
+
+---- 79 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 473 ms
+Failed to read INA226 sensor data
+
+---- 80 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 503 ms
+Failed to read INA226 sensor data
+
+---- 81 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.20 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 409 ms
+Failed to read INA226 sensor data
+I (82401) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 82 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.20 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 1380 ms
+Failed to read INA226 sensor data
+I (83821) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 83 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.46 %
+Acceleration: X: -0.07 g, Y: 0.11 g, Z: 1.02 g
+MAG: X: -0.56 gauss, Y: -0.49 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 116, Interval: 832 ms
+Failed to read INA226 sensor data
+
+---- 84 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 116, Interval: 418 ms
+Failed to read INA226 sensor data
+I (85351) BOOT_BUTTON: BOOT press detected
+I (85381) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (85381) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 85 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 531 ms
+Failed to read INA226 sensor data
+
+---- 86 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 143, Interval: 406 ms
+Failed to read INA226 sensor data
+I (87071) BOOT_BUTTON: BOOT press detected
+I (87101) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (87101) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 87 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 845 ms
+Failed to read INA226 sensor data
+
+---- 88 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.02 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 845 ms
+Failed to read INA226 sensor data
+
+---- 89 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 1828 ms
+Failed to read INA226 sensor data
+
+---- 90 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 1364 ms
+Failed to read INA226 sensor data
+
+---- 91 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 428 ms
+Failed to read INA226 sensor data
+I (92101) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 92 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 478 ms
+Failed to read INA226 sensor data
+
+---- 93 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 598 ms
+Failed to read INA226 sensor data
+I (94441) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 94 s | ALARM ----
+Temperature: 22.77 C, Pressure: 1001.09 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 499 ms
+Failed to read INA226 sensor data
+I (95571) BOOT_BUTTON: BOOT press detected
+I (95601) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (95601) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 95 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 1097 ms
+Failed to read INA226 sensor data
+
+---- 96 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 512 ms
+Failed to read INA226 sensor data
+
+---- 97 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 1145 ms
+Failed to read INA226 sensor data
+
+---- 98 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 626 ms
+Failed to read INA226 sensor data
+
+---- 99 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.62 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 1063 ms
+Failed to read INA226 sensor data
+I (100461) BOOT_BUTTON: BOOT press detected
+I (100481) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (100481) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 100 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.64 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 1628 ms
+Failed to read INA226 sensor data
+
+---- 101 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.66 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 102 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.66 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 103 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.68 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 104 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.70 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1391 ms
+Failed to read INA226 sensor data
+I (105481) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 105 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.70 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 55, Interval: 435 ms
+Failed to read INA226 sensor data
+I (106241) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 106 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 824 ms
+Failed to read INA226 sensor data
+
+---- 107 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.71 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 439 ms
+Failed to read INA226 sensor data
+I (108131) BOOT_BUTTON: BOOT press detected
+I (108161) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (108161) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 108 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.72 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 995 ms
+Failed to read INA226 sensor data
+
+---- 109 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.71 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 995 ms
+Failed to read INA226 sensor data
+
+---- 110 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.72 %
+Acceleration: X: -0.04 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 995 ms
+Failed to read INA226 sensor data
+
+---- 111 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.71 %
+Acceleration: X: -0.04 g, Y: -0.01 g, Z: 1.01 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 3286 ms
+Failed to read INA226 sensor data
+I (113051) BOOT_BUTTON: BOOT press detected
+I (113081) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (113081) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 112 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 113 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 1464 ms
+Failed to read INA226 sensor data
+
+---- 114 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.71 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 1464 ms
+Failed to read INA226 sensor data
+
+---- 115 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.71 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 1464 ms
+Failed to read INA226 sensor data
+
+---- 116 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.68 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 1464 ms
+Failed to read INA226 sensor data
+I (118081) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 118 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.67 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 3896 ms
+Failed to read INA226 sensor data
+I (118841) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 119 s | ALARM ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.65 %
+Acceleration: X: -0.16 g, Y: -0.05 g, Z: 0.96 g
+MAG: X: -0.45 gauss, Y: -0.48 gauss, Z: -0.50 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 1018 ms
+Failed to read INA226 sensor data
+I (120141) BOOT_BUTTON: BOOT press detected
+I (120161) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (120161) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 120 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.66 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 121 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.64 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 524 ms
+Failed to read INA226 sensor data
+
+---- 122 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 964 ms
+Failed to read INA226 sensor data
+I (123071) BOOT_BUTTON: BOOT press detected
+I (123101) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (123101) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 123 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.18 hPa, Humidity: 45.63 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 1437 ms
+Failed to read INA226 sensor data
+
+---- 124 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.63 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 1437 ms
+Failed to read INA226 sensor data
+
+---- 125 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.62 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 1330 ms
+Failed to read INA226 sensor data
+
+---- 126 s | ARMING ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 1063 ms
+Failed to read INA226 sensor data
+
+---- 127 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1528 ms
+Failed to read INA226 sensor data
+I (128101) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 128 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.58 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 418 ms
+Failed to read INA226 sensor data
+
+---- 129 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 493 ms
+Failed to read INA226 sensor data
+
+---- 130 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 463 ms
+Failed to read INA226 sensor data
+
+---- 131 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 1016 ms
+Failed to read INA226 sensor data
+I (131721) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 132 s | ALARM ----
+Temperature: 22.79 C, Pressure: 1001.18 hPa, Humidity: 45.45 %
+Acceleration: X: -0.07 g, Y: -0.03 g, Z: 1.13 g
+MAG: X: -0.47 gauss, Y: -0.46 gauss, Z: -0.50 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 406 ms
+Failed to read INA226 sensor data
+
+---- 133 s | ALARM ----
+Temperature: 22.75 C, Pressure: 1001.06 hPa, Humidity: 45.43 %
+Acceleration: X: -0.03 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 569 ms
+Failed to read INA226 sensor data
+
+---- 134 s | ALARM ----
+Temperature: 22.76 C, Pressure: 1001.11 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 505 ms
+Failed to read INA226 sensor data
+I (134331) BOOT_BUTTON: BOOT press detected
+I (134361) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (134361) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 135 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.38 %
+Acceleration: X: -0.03 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 620 ms
+Failed to read INA226 sensor data
+
+---- 136 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.40 %
+Acceleration: X: -0.03 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 620 ms
+Failed to read INA226 sensor data
+
+---- 137 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 620 ms
+Failed to read INA226 sensor data
+
+---- 138 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 3070 ms
+Failed to read INA226 sensor data
+
+---- 139 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 1284 ms
+Failed to read INA226 sensor data
+
+---- 140 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 1284 ms
+Failed to read INA226 sensor data
+
+---- 141 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 1284 ms
+Failed to read INA226 sensor data
+
+---- 142 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 2434 ms
+Failed to read INA226 sensor data
+
+---- 143 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 613 ms
+Failed to read INA226 sensor data
+I (143541) BOOT_BUTTON: BOOT press detected
+I (143561) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (143561) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 144 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.20 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.44 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 96, Interval: 584 ms
+Failed to read INA226 sensor data
+
+---- 145 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.44 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 97, Interval: 402 ms
+Failed to read INA226 sensor data
+
+---- 146 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 739 ms
+Failed to read INA226 sensor data
+
+---- 147 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: 0.08 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 601 ms
+Failed to read INA226 sensor data
+
+---- 148 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 601 ms
+Failed to read INA226 sensor data
+
+---- 149 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 601 ms
+Failed to read INA226 sensor data
+I (149281) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 150 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 601 ms
+Failed to read INA226 sensor data
+
+---- 151 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.74 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 601 ms
+Failed to read INA226 sensor data
+I (151841) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 152 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+
+---- 153 s | ALARM ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+
+---- 154 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.55 %
+Acceleration: X: 0.06 g, Y: 0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+I (155031) BOOT_BUTTON: BOOT press detected
+I (155061) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (155061) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 155 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.00 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+
+---- 156 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+
+---- 157 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 5042 ms
+Failed to read INA226 sensor data
+
+---- 158 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 443 ms
+Failed to read INA226 sensor data
+I (158751) BOOT_BUTTON: BOOT press detected
+I (158781) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (158781) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 159 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 115, Interval: 518 ms
+Failed to read INA226 sensor data
+
+---- 160 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.12 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1271 ms
+Failed to read INA226 sensor data
+
+---- 161 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1422 ms
+Failed to read INA226 sensor data
+
+---- 162 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 115, Interval: 441 ms
+Failed to read INA226 sensor data
+
+---- 163 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 76, Interval: 667 ms
+Failed to read INA226 sensor data
+I (163781) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+I (163941) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 164 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.40 %
+Acceleration: X: 0.01 g, Y: -0.09 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 85, Interval: 704 ms
+Failed to read INA226 sensor data
+
+---- 165 s | ALARM ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 89, Interval: 576 ms
+Failed to read INA226 sensor data
+I (165601) BOOT_BUTTON: BOOT press detected
+I (165621) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (165621) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 166 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 402 ms
+Failed to read INA226 sensor data
+
+---- 167 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 494 ms
+Failed to read INA226 sensor data
+
+---- 168 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.16 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 108, Interval: 554 ms
+Failed to read INA226 sensor data
+
+---- 169 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 121, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 170 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 470 ms
+Failed to read INA226 sensor data
+
+---- 171 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 536 ms
+Failed to read INA226 sensor data
+
+---- 172 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 404 ms
+Failed to read INA226 sensor data
+I (173121) BOOT_BUTTON: BOOT press detected
+I (173141) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (173141) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 173 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.18 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 1309 ms
+Failed to read INA226 sensor data
+
+---- 174 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 402 ms
+Failed to read INA226 sensor data
+
+---- 175 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.34 %
+Acceleration: X: 0.02 g, Y: -0.00 g, Z: 1.19 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 116, Interval: 408 ms
+Failed to read INA226 sensor data
+
+---- 176 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 147, Interval: 406 ms
+Failed to read INA226 sensor data
+
+---- 177 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 116, Interval: 551 ms
+Failed to read INA226 sensor data
+I (178141) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 178 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 108, Interval: 871 ms
+Failed to read INA226 sensor data
+I (179021) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 179 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.02 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.50 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 134, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 180 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 134, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 181 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 134, Interval: 400 ms
+Failed to read INA226 sensor data
+I (181611) BOOT_BUTTON: BOOT press detected
+I (181641) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (181641) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 182 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 134, Interval: 2635 ms
+Failed to read INA226 sensor data
+
+---- 183 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.21 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 538 ms
+Failed to read INA226 sensor data
+
+---- 184 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 538 ms
+Failed to read INA226 sensor data
+
+---- 185 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.05 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 527 ms
+Failed to read INA226 sensor data
+
+---- 186 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 527 ms
+Failed to read INA226 sensor data
+
+---- 187 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 497 ms
+Failed to read INA226 sensor data
+
+---- 188 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 420 ms
+Failed to read INA226 sensor data
+
+---- 189 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 120, Interval: 467 ms
+Failed to read INA226 sensor data
+
+---- 190 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 120, Interval: 1215 ms
+Failed to read INA226 sensor data
+
+---- 191 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 111, Interval: 550 ms
+Failed to read INA226 sensor data
+
+---- 192 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 604 ms
+Failed to read INA226 sensor data
+
+---- 193 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.18 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 194 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 195 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 196 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 197 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 198 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.04 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 199 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 5684 ms
+Failed to read INA226 sensor data
+
+---- 200 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 417 ms
+Failed to read INA226 sensor data
+
+---- 201 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 126, Interval: 966 ms
+Failed to read INA226 sensor data
+
+---- 202 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 125, Interval: 595 ms
+Failed to read INA226 sensor data
+
+---- 203 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.20 hPa, Humidity: 45.24 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 589 ms
+Failed to read INA226 sensor data
+
+---- 204 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 768 ms
+Failed to read INA226 sensor data
+
+---- 205 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.18 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 440 ms
+Failed to read INA226 sensor data
+
+---- 206 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 444 ms
+Failed to read INA226 sensor data
+
+---- 207 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 88, Interval: 1007 ms
+Failed to read INA226 sensor data
+
+---- 208 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 88, Interval: 1497 ms
+Failed to read INA226 sensor data
+
+---- 209 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 135, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 210 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 59, Interval: 1269 ms
+Failed to read INA226 sensor data
+
+---- 211 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 59, Interval: 844 ms
+Failed to read INA226 sensor data
+
+---- 212 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 827 ms
+Failed to read INA226 sensor data
+
+---- 213 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 1517 ms
+Failed to read INA226 sensor data
+
+---- 214 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1194 ms
+Failed to read INA226 sensor data
+
+---- 215 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 529 ms
+Failed to read INA226 sensor data
+
+---- 216 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 71, Interval: 529 ms
+Failed to read INA226 sensor data
+
+---- 217 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1858 ms
+Failed to read INA226 sensor data
+
+---- 218 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1519 ms
+Failed to read INA226 sensor data
+
+---- 219 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.55 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 404 ms
+Failed to read INA226 sensor data
+
+---- 220 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 486 ms
+Failed to read INA226 sensor data
+
+---- 221 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 486 ms
+Failed to read INA226 sensor data
+
+---- 222 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 1366 ms
+Failed to read INA226 sensor data
+
+---- 223 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 453 ms
+Failed to read INA226 sensor data
+
+---- 224 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 453 ms
+Failed to read INA226 sensor data
+
+---- 225 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 435 ms
+Failed to read INA226 sensor data
+
+---- 226 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.00 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 606 ms
+Failed to read INA226 sensor data
+
+---- 227 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 572 ms
+Failed to read INA226 sensor data
+
+---- 228 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 572 ms
+Failed to read INA226 sensor data
+
+---- 229 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 1305 ms
+Failed to read INA226 sensor data
+
+---- 230 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 1548 ms
+Failed to read INA226 sensor data
+
+---- 231 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 630 ms
+Failed to read INA226 sensor data
+
+---- 232 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 732 ms
+Failed to read INA226 sensor data
+
+---- 233 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.57 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 924 ms
+Failed to read INA226 sensor data
+
+---- 234 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 81, Interval: 402 ms
+Failed to read INA226 sensor data
+
+---- 235 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 79, Interval: 1506 ms
+Failed to read INA226 sensor data
+
+---- 236 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 79, Interval: 1506 ms
+Failed to read INA226 sensor data
+
+---- 237 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1396 ms
+Failed to read INA226 sensor data
+
+---- 238 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1026 ms
+Failed to read INA226 sensor data
+
+---- 239 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1001 ms
+Failed to read INA226 sensor data
+
+---- 240 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1247 ms
+Failed to read INA226 sensor data
+
+---- 241 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 512 ms
+Failed to read INA226 sensor data
+
+---- 242 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.20 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1571 ms
+Failed to read INA226 sensor data
+
+---- 243 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1292 ms
+Failed to read INA226 sensor data
+
+---- 244 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1292 ms
+Failed to read INA226 sensor data
+
+---- 245 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1732 ms
+Failed to read INA226 sensor data
+
+---- 246 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1732 ms
+Failed to read INA226 sensor data
+
+---- 247 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1725 ms
+Failed to read INA226 sensor data
+
+---- 248 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1725 ms
+Failed to read INA226 sensor data
+
+---- 249 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.55 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 2166 ms
+Failed to read INA226 sensor data
+
+---- 250 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1240 ms
+Failed to read INA226 sensor data
+
+---- 251 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.00 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 728 ms
+Failed to read INA226 sensor data
+
+---- 252 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 130, Interval: 418 ms
+Failed to read INA226 sensor data
+
+---- 253 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 130, Interval: 740 ms
+Failed to read INA226 sensor data
+I (254291) BOOT_BUTTON: BOOT press detected
+I (254321) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (254321) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 254 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 120, Interval: 500 ms
+Failed to read INA226 sensor data
+
+---- 255 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 868 ms
+Failed to read INA226 sensor data
+
+---- 256 s | ARMING ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 93, Interval: 846 ms
+Failed to read INA226 sensor data
+
+---- 257 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 93, Interval: 420 ms
+Failed to read INA226 sensor data
+
+---- 258 s | ARMING ----
+Temperature: 22.78 C, Pressure: 1001.05 hPa, Humidity: 45.58 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 93, Interval: 848 ms
+Failed to read INA226 sensor data
+I (259321) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 259 s | ARMED ----
+Temperature: 22.77 C, Pressure: 1001.04 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 576 ms
+Failed to read INA226 sensor data
+I (260461) SECURITY_MONITOR: Security state changed: ARMED -> ALARM
+
+---- 260 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.49 %
+Acceleration: X: -0.04 g, Y: -0.01 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 1401 ms
+Failed to read INA226 sensor data
+
+---- 261 s | ALARM ----
+Temperature: 22.77 C, Pressure: 1001.09 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 401 ms
+Failed to read INA226 sensor data
+
+---- 262 s | ALARM ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 453 ms
+Failed to read INA226 sensor data
+I (263571) BOOT_BUTTON: BOOT press detected
+I (263601) SECURITY_MONITOR: Security state changed: ALARM -> DISARMED
+I (263601) LOCK_ACTUATOR: Lock Actuator unlocked
+
+---- 263 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 866 ms
+Failed to read INA226 sensor data
+
+---- 264 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 866 ms
+Failed to read INA226 sensor data
+
+---- 265 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 866 ms
+Failed to read INA226 sensor data
+
+---- 266 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 866 ms
+Failed to read INA226 sensor data
+
+---- 267 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 4180 ms
+Failed to read INA226 sensor data
+
+---- 268 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.05 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 4180 ms
+Failed to read INA226 sensor data
+
+---- 269 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 2291 ms
+Failed to read INA226 sensor data
+
+---- 270 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 2291 ms
+Failed to read INA226 sensor data
+
+---- 271 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 123, Interval: 1494 ms
+Failed to read INA226 sensor data
+
+---- 272 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 69, Interval: 1532 ms
+Failed to read INA226 sensor data
+
+---- 273 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 69, Interval: 1532 ms
+Failed to read INA226 sensor data
+
+---- 274 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.07 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 40, Interval: 1874 ms
+Failed to read INA226 sensor data
+
+---- 275 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 40, Interval: 1148 ms
+Failed to read INA226 sensor data
+
+---- 276 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 40, Interval: 555 ms
+Failed to read INA226 sensor data
+
+---- 277 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 40, Interval: 555 ms
+Failed to read INA226 sensor data
+
+---- 278 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1750 ms
+Failed to read INA226 sensor data
+
+---- 279 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.13 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1328 ms
+Failed to read INA226 sensor data
+
+---- 280 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1328 ms
+Failed to read INA226 sensor data
+
+---- 281 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.10 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 282 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 927 ms
+Failed to read INA226 sensor data
+
+---- 283 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 428 ms
+Failed to read INA226 sensor data
+
+---- 284 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1486 ms
+Failed to read INA226 sensor data
+
+---- 285 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 778 ms
+Failed to read INA226 sensor data
+
+---- 286 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1069 ms
+Failed to read INA226 sensor data
+
+---- 287 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.20 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 1552 ms
+Failed to read INA226 sensor data
+
+---- 288 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 988 ms
+Failed to read INA226 sensor data
+
+---- 289 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 891 ms
+Failed to read INA226 sensor data
+
+---- 290 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.17 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 891 ms
+Failed to read INA226 sensor data
+
+---- 291 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 56, Interval: 1352 ms
+Failed to read INA226 sensor data
+
+---- 292 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 44, Interval: 1611 ms
+Failed to read INA226 sensor data
+
+---- 293 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.01 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 60, Interval: 616 ms
+Failed to read INA226 sensor data
+
+---- 294 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 44, Interval: 1451 ms
+Failed to read INA226 sensor data
+
+---- 295 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 44, Interval: 1451 ms
+Failed to read INA226 sensor data
+
+---- 296 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 41, Interval: 1588 ms
+Failed to read INA226 sensor data
+
+---- 297 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 41, Interval: 1078 ms
+Failed to read INA226 sensor data
+
+---- 298 s | DISARMED ----
+Temperature: 22.77 C, Pressure: 1001.01 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 55, Interval: 507 ms
+Failed to read INA226 sensor data
+
+---- 299 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 41, Interval: 1607 ms
+Failed to read INA226 sensor data
+
+---- 300 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 55, Interval: 964 ms
+Failed to read INA226 sensor data
+
+---- 301 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1017 ms
+Failed to read INA226 sensor data
+
+---- 302 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 802 ms
+Failed to read INA226 sensor data
+
+---- 303 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 645 ms
+Failed to read INA226 sensor data
+
+---- 304 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 1618 ms
+Failed to read INA226 sensor data
+
+---- 305 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.00 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 62, Interval: 1618 ms
+Failed to read INA226 sensor data
+
+---- 306 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 307 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 74, Interval: 718 ms
+Failed to read INA226 sensor data
+
+---- 308 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 69, Interval: 869 ms
+Failed to read INA226 sensor data
+
+---- 309 s | DISARMED ----
+Temperature: 22.78 C, Pressure: 1001.14 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 37, Interval: 1618 ms
+Failed to read INA226 sensor data
+
+---- 310 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 822 ms
+Failed to read INA226 sensor data
+
+---- 311 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 613 ms
+Failed to read INA226 sensor data
+
+---- 312 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 926 ms
+Failed to read INA226 sensor data
+
+---- 313 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 404 ms
+Failed to read INA226 sensor data
+
+---- 314 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 1258 ms
+Failed to read INA226 sensor data
+
+---- 315 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 437 ms
+Failed to read INA226 sensor data
+
+---- 316 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.12 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 1322 ms
+Failed to read INA226 sensor data
+
+---- 317 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 852 ms
+Failed to read INA226 sensor data
+
+---- 318 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 857 ms
+Failed to read INA226 sensor data
+
+---- 319 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 1700 ms
+Failed to read INA226 sensor data
+
+---- 320 s | DISARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 1700 ms
+Failed to read INA226 sensor data
+
+---- 321 s | DISARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1690 ms
+Failed to read INA226 sensor data
+I (322281) BOOT_BUTTON: BOOT press detected
+I (322301) SECURITY_MONITOR: Security state changed: DISARMED -> ARMING
+I (322301) LOCK_ACTUATOR: Lock Actuator locked
+
+---- 322 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1690 ms
+Failed to read INA226 sensor data
+
+---- 323 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 424 ms
+Failed to read INA226 sensor data
+
+---- 324 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 424 ms
+Failed to read INA226 sensor data
+
+---- 325 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1516 ms
+Failed to read INA226 sensor data
+
+---- 326 s | ARMING ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 415 ms
+Failed to read INA226 sensor data
+I (327301) SECURITY_MONITOR: Security state changed: ARMING -> ARMED
+
+---- 327 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 415 ms
+Failed to read INA226 sensor data
+
+---- 328 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 470 ms
+Failed to read INA226 sensor data
+
+---- 329 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.15 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 470 ms
+Failed to read INA226 sensor data
+
+---- 330 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1604 ms
+Failed to read INA226 sensor data
+
+---- 331 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1287 ms
+Failed to read INA226 sensor data
+
+---- 332 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.24 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 430 ms
+Failed to read INA226 sensor data
+
+---- 333 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.24 %
+Acceleration: X: -0.01 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1631 ms
+Failed to read INA226 sensor data
+
+---- 334 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.23 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1092 ms
+Failed to read INA226 sensor data
+
+---- 335 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.03 hPa, Humidity: 45.20 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1092 ms
+Failed to read INA226 sensor data
+
+---- 336 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.18 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1927 ms
+Failed to read INA226 sensor data
+
+---- 337 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.19 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 46, Interval: 1927 ms
+Failed to read INA226 sensor data
+
+---- 338 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.21 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 428 ms
+Failed to read INA226 sensor data
+
+---- 339 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.21 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 428 ms
+Failed to read INA226 sensor data
+
+---- 340 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.24 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1764 ms
+Failed to read INA226 sensor data
+
+---- 341 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.05 hPa, Humidity: 45.22 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1228 ms
+Failed to read INA226 sensor data
+
+---- 342 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.23 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1228 ms
+Failed to read INA226 sensor data
+
+---- 343 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.02 hPa, Humidity: 45.23 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1904 ms
+Failed to read INA226 sensor data
+
+---- 344 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.02 hPa, Humidity: 45.23 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1904 ms
+Failed to read INA226 sensor data
+
+---- 345 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.23 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 1904 ms
+Failed to read INA226 sensor data
+
+---- 346 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.24 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 3306 ms
+Failed to read INA226 sensor data
+
+---- 347 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 36, Interval: 3306 ms
+Failed to read INA226 sensor data
+
+---- 348 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 34, Interval: 1971 ms
+Failed to read INA226 sensor data
+
+---- 349 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 34, Interval: 1971 ms
+Failed to read INA226 sensor data
+
+---- 350 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.02 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 571 ms
+Failed to read INA226 sensor data
+
+---- 351 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.02 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 52, Interval: 678 ms
+Failed to read INA226 sensor data
+
+---- 352 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.00 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 52, Interval: 678 ms
+Failed to read INA226 sensor data
+
+---- 353 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.02 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.45 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 52, Interval: 2363 ms
+Failed to read INA226 sensor data
+
+---- 354 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.02 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 544 ms
+Failed to read INA226 sensor data
+
+---- 355 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 92, Interval: 652 ms
+Failed to read INA226 sensor data
+
+---- 356 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 92, Interval: 427 ms
+Failed to read INA226 sensor data
+
+---- 357 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.14 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 92, Interval: 427 ms
+Failed to read INA226 sensor data
+
+---- 358 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 1695 ms
+Failed to read INA226 sensor data
+
+---- 359 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 658 ms
+Failed to read INA226 sensor data
+
+---- 360 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 407 ms
+Failed to read INA226 sensor data
+
+---- 361 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 722 ms
+Failed to read INA226 sensor data
+
+---- 362 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 627 ms
+Failed to read INA226 sensor data
+
+---- 363 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 627 ms
+Failed to read INA226 sensor data
+
+---- 364 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.00 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2185 ms
+Failed to read INA226 sensor data
+
+---- 365 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2185 ms
+Failed to read INA226 sensor data
+
+---- 366 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 367 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 368 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 369 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 370 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.25 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 371 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.26 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 2526 ms
+Failed to read INA226 sensor data
+
+---- 372 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 5997 ms
+Failed to read INA226 sensor data
+
+---- 373 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.02 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 503 ms
+Failed to read INA226 sensor data
+
+---- 374 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.00 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 1062 ms
+Failed to read INA226 sensor data
+
+---- 375 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1000.95 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 1541 ms
+Failed to read INA226 sensor data
+
+---- 376 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.26 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 88, Interval: 680 ms
+Failed to read INA226 sensor data
+
+---- 377 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 870 ms
+Failed to read INA226 sensor data
+
+---- 378 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.02 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 57, Interval: 1050 ms
+Failed to read INA226 sensor data
+
+---- 379 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 57, Interval: 1101 ms
+Failed to read INA226 sensor data
+
+---- 380 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 578 ms
+Failed to read INA226 sensor data
+
+---- 381 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.51 gauss
+GPS: Has Fix: No
+PULSE: BPM: 120, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 382 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 511 ms
+Failed to read INA226 sensor data
+
+---- 383 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.13 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 524 ms
+Failed to read INA226 sensor data
+
+---- 384 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 117, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 385 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 116, Interval: 514 ms
+Failed to read INA226 sensor data
+
+---- 386 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 115, Interval: 1595 ms
+Failed to read INA226 sensor data
+
+---- 387 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 144, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 388 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 432 ms
+Failed to read INA226 sensor data
+
+---- 389 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 514 ms
+Failed to read INA226 sensor data
+
+---- 390 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.04 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 145, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 391 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 433 ms
+Failed to read INA226 sensor data
+
+---- 392 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 503 ms
+Failed to read INA226 sensor data
+
+---- 393 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 410 ms
+Failed to read INA226 sensor data
+
+---- 394 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.31 %
+Acceleration: X: -0.01 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 750 ms
+Failed to read INA226 sensor data
+
+---- 395 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 773 ms
+Failed to read INA226 sensor data
+
+---- 396 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 773 ms
+Failed to read INA226 sensor data
+
+---- 397 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 1700 ms
+Failed to read INA226 sensor data
+
+---- 398 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.33 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 1499 ms
+Failed to read INA226 sensor data
+
+---- 399 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 1499 ms
+Failed to read INA226 sensor data
+
+---- 400 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 2434 ms
+Failed to read INA226 sensor data
+
+---- 401 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 77, Interval: 628 ms
+Failed to read INA226 sensor data
+
+---- 402 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1167 ms
+Failed to read INA226 sensor data
+
+---- 403 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1167 ms
+Failed to read INA226 sensor data
+
+---- 404 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 40, Interval: 1545 ms
+Failed to read INA226 sensor data
+
+---- 405 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1326 ms
+Failed to read INA226 sensor data
+
+---- 406 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 413 ms
+Failed to read INA226 sensor data
+
+---- 407 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1856 ms
+Failed to read INA226 sensor data
+
+---- 408 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1856 ms
+Failed to read INA226 sensor data
+
+---- 409 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 430 ms
+Failed to read INA226 sensor data
+
+---- 410 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.14 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 430 ms
+Failed to read INA226 sensor data
+
+---- 411 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 528 ms
+Failed to read INA226 sensor data
+
+---- 412 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.14 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 446 ms
+Failed to read INA226 sensor data
+
+---- 413 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 446 ms
+Failed to read INA226 sensor data
+
+---- 414 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.14 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 1344 ms
+Failed to read INA226 sensor data
+
+---- 415 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 100, Interval: 1232 ms
+Failed to read INA226 sensor data
+
+---- 416 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1480 ms
+Failed to read INA226 sensor data
+
+---- 417 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1480 ms
+Failed to read INA226 sensor data
+
+---- 418 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1480 ms
+Failed to read INA226 sensor data
+
+---- 419 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 2477 ms
+Failed to read INA226 sensor data
+
+---- 420 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 864 ms
+Failed to read INA226 sensor data
+
+---- 421 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.05 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1211 ms
+Failed to read INA226 sensor data
+
+---- 422 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1266 ms
+Failed to read INA226 sensor data
+
+---- 423 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 483 ms
+Failed to read INA226 sensor data
+
+---- 424 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.16 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 1606 ms
+Failed to read INA226 sensor data
+
+---- 425 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 1606 ms
+Failed to read INA226 sensor data
+
+---- 426 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.57 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 2050 ms
+Failed to read INA226 sensor data
+
+---- 427 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 49, Interval: 2050 ms
+Failed to read INA226 sensor data
+
+---- 428 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1263 ms
+Failed to read INA226 sensor data
+
+---- 429 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1339 ms
+Failed to read INA226 sensor data
+
+---- 430 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.63 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1339 ms
+Failed to read INA226 sensor data
+
+---- 431 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.68 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 570 ms
+Failed to read INA226 sensor data
+
+---- 432 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 698 ms
+Failed to read INA226 sensor data
+
+---- 433 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.73 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 698 ms
+Failed to read INA226 sensor data
+
+---- 434 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.76 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 698 ms
+Failed to read INA226 sensor data
+
+---- 435 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.75 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.53 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 698 ms
+Failed to read INA226 sensor data
+
+---- 436 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.74 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 85, Interval: 404 ms
+Failed to read INA226 sensor data
+
+---- 437 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.76 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 510 ms
+Failed to read INA226 sensor data
+
+---- 438 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.14 hPa, Humidity: 45.74 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 715 ms
+Failed to read INA226 sensor data
+
+---- 439 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.76 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 91, Interval: 1014 ms
+Failed to read INA226 sensor data
+
+---- 440 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.71 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 719 ms
+Failed to read INA226 sensor data
+
+---- 441 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.00 hPa, Humidity: 45.67 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 441 ms
+Failed to read INA226 sensor data
+
+---- 442 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 1126 ms
+Failed to read INA226 sensor data
+
+---- 443 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 850 ms
+Failed to read INA226 sensor data
+
+---- 444 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 615 ms
+Failed to read INA226 sensor data
+
+---- 445 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 581 ms
+Failed to read INA226 sensor data
+
+---- 446 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 581 ms
+Failed to read INA226 sensor data
+
+---- 447 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.00 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 581 ms
+Failed to read INA226 sensor data
+
+---- 448 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.55 %
+Acceleration: X: -0.03 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 70, Interval: 581 ms
+Failed to read INA226 sensor data
+
+---- 449 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 417 ms
+Failed to read INA226 sensor data
+
+---- 450 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 103, Interval: 594 ms
+Failed to read INA226 sensor data
+
+---- 451 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.04 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 124, Interval: 483 ms
+Failed to read INA226 sensor data
+
+---- 452 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 101, Interval: 867 ms
+Failed to read INA226 sensor data
+
+---- 453 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 107, Interval: 558 ms
+Failed to read INA226 sensor data
+
+---- 454 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.61 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 107, Interval: 457 ms
+Failed to read INA226 sensor data
+
+---- 455 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.65 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 107, Interval: 606 ms
+Failed to read INA226 sensor data
+
+---- 456 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.65 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 131, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 458 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 131, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 459 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 99, Interval: 418 ms
+Failed to read INA226 sensor data
+
+---- 460 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 743 ms
+Failed to read INA226 sensor data
+
+---- 461 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 112, Interval: 744 ms
+Failed to read INA226 sensor data
+
+---- 462 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 571 ms
+Failed to read INA226 sensor data
+
+---- 463 s | ARMED ----
+Temperature: 22.82 C, Pressure: 1001.14 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 571 ms
+Failed to read INA226 sensor data
+
+---- 464 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 404 ms
+Failed to read INA226 sensor data
+
+---- 465 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 999 ms
+Failed to read INA226 sensor data
+
+---- 466 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.41 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 89, Interval: 402 ms
+Failed to read INA226 sensor data
+
+---- 467 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 89, Interval: 403 ms
+Failed to read INA226 sensor data
+
+---- 468 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 562 ms
+Failed to read INA226 sensor data
+
+---- 469 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 119, Interval: 502 ms
+Failed to read INA226 sensor data
+
+---- 470 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 1276 ms
+Failed to read INA226 sensor data
+
+---- 471 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 115, Interval: 518 ms
+Failed to read INA226 sensor data
+
+---- 472 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 115, Interval: 481 ms
+Failed to read INA226 sensor data
+
+---- 473 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 598 ms
+Failed to read INA226 sensor data
+
+---- 474 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 598 ms
+Failed to read INA226 sensor data
+
+---- 475 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 598 ms
+Failed to read INA226 sensor data
+
+---- 476 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 2936 ms
+Failed to read INA226 sensor data
+
+---- 477 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 2936 ms
+Failed to read INA226 sensor data
+
+---- 478 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.58 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 2936 ms
+Failed to read INA226 sensor data
+
+---- 479 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.22 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 2936 ms
+Failed to read INA226 sensor data
+
+---- 480 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 2936 ms
+Failed to read INA226 sensor data
+
+---- 481 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 5912 ms
+Failed to read INA226 sensor data
+
+---- 482 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.06 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 110, Interval: 801 ms
+Failed to read INA226 sensor data
+
+---- 483 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.08 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 124, Interval: 450 ms
+Failed to read INA226 sensor data
+
+---- 484 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 126, Interval: 417 ms
+Failed to read INA226 sensor data
+
+---- 485 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.06 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 126, Interval: 417 ms
+Failed to read INA226 sensor data
+
+---- 486 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 452 ms
+Failed to read INA226 sensor data
+
+---- 487 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 132, Interval: 452 ms
+Failed to read INA226 sensor data
+
+---- 488 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 1125 ms
+Failed to read INA226 sensor data
+
+---- 489 s | ARMED ----
+Temperature: 22.78 C, Pressure: 1001.05 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 490 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 400 ms
+Failed to read INA226 sensor data
+
+---- 491 s | ARMED ----
+Temperature: 22.82 C, Pressure: 1001.14 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 432 ms
+Failed to read INA226 sensor data
+
+---- 492 s | ARMED ----
+Temperature: 22.82 C, Pressure: 1001.11 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 432 ms
+Failed to read INA226 sensor data
+
+---- 493 s | ARMED ----
+Temperature: 22.82 C, Pressure: 1001.18 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 137, Interval: 436 ms
+Failed to read INA226 sensor data
+
+---- 494 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1191 ms
+Failed to read INA226 sensor data
+
+---- 495 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 684 ms
+Failed to read INA226 sensor data
+
+---- 496 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 550 ms
+Failed to read INA226 sensor data
+
+---- 497 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 87, Interval: 550 ms
+Failed to read INA226 sensor data
+
+---- 498 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1311 ms
+Failed to read INA226 sensor data
+
+---- 499 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 1692 ms
+Failed to read INA226 sensor data
+
+---- 500 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.37 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 724 ms
+Failed to read INA226 sensor data
+
+---- 501 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 925 ms
+Failed to read INA226 sensor data
+
+---- 502 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 64, Interval: 925 ms
+Failed to read INA226 sensor data
+
+---- 503 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.19 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 45, Interval: 1996 ms
+Failed to read INA226 sensor data
+
+---- 504 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.02 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1268 ms
+Failed to read INA226 sensor data
+
+---- 505 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.09 hPa, Humidity: 45.45 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1268 ms
+Failed to read INA226 sensor data
+
+---- 506 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.07 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1268 ms
+Failed to read INA226 sensor data
+
+---- 507 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.47 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 2271 ms
+Failed to read INA226 sensor data
+
+---- 508 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.01 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 1525 ms
+Failed to read INA226 sensor data
+
+---- 509 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 42, Interval: 1414 ms
+Failed to read INA226 sensor data
+
+---- 510 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 42, Interval: 1414 ms
+Failed to read INA226 sensor data
+
+---- 511 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1680 ms
+Failed to read INA226 sensor data
+
+---- 512 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.35 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1680 ms
+Failed to read INA226 sensor data
+
+---- 513 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 514 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.42 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 515 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.15 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 516 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 517 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.44 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1738 ms
+Failed to read INA226 sensor data
+
+---- 518 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.04 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 5374 ms
+Failed to read INA226 sensor data
+
+---- 519 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 39, Interval: 1251 ms
+Failed to read INA226 sensor data
+
+---- 520 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 47, Interval: 576 ms
+Failed to read INA226 sensor data
+
+---- 521 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 98, Interval: 607 ms
+Failed to read INA226 sensor data
+
+---- 522 s | ARMED ----
+Temperature: 22.82 C, Pressure: 1001.09 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 104, Interval: 588 ms
+Failed to read INA226 sensor data
+
+---- 523 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.57 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 520 ms
+Failed to read INA226 sensor data
+
+---- 524 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 868 ms
+Failed to read INA226 sensor data
+
+---- 525 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.62 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 102, Interval: 571 ms
+Failed to read INA226 sensor data
+
+---- 526 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.64 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 946 ms
+Failed to read INA226 sensor data
+
+---- 527 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 95, Interval: 946 ms
+Failed to read INA226 sensor data
+
+---- 528 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.67 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 105, Interval: 401 ms
+Failed to read INA226 sensor data
+
+---- 529 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 75, Interval: 790 ms
+Failed to read INA226 sensor data
+
+---- 530 s | ARMED ----
+Temperature: 22.79 C, Pressure: 1001.10 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 488 ms
+Failed to read INA226 sensor data
+
+---- 531 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 1187 ms
+Failed to read INA226 sensor data
+
+---- 532 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 442 ms
+Failed to read INA226 sensor data
+
+---- 533 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.56 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 80, Interval: 1611 ms
+Failed to read INA226 sensor data
+
+---- 534 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1112 ms
+Failed to read INA226 sensor data
+
+---- 535 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1112 ms
+Failed to read INA226 sensor data
+
+---- 536 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1863 ms
+Failed to read INA226 sensor data
+
+---- 537 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 488 ms
+Failed to read INA226 sensor data
+
+---- 538 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.43 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1231 ms
+Failed to read INA226 sensor data
+
+---- 539 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.39 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 488 ms
+Failed to read INA226 sensor data
+
+---- 540 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.38 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1169 ms
+Failed to read INA226 sensor data
+
+---- 541 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.33 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1169 ms
+Failed to read INA226 sensor data
+
+---- 542 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.06 hPa, Humidity: 45.48 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 51, Interval: 1884 ms
+Failed to read INA226 sensor data
+
+---- 543 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1566 ms
+Failed to read INA226 sensor data
+
+---- 544 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 48, Interval: 1566 ms
+Failed to read INA226 sensor data
+
+---- 545 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1972 ms
+Failed to read INA226 sensor data
+
+---- 546 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.49 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 817 ms
+Failed to read INA226 sensor data
+
+---- 547 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.11 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 817 ms
+Failed to read INA226 sensor data
+
+---- 548 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 2035 ms
+Failed to read INA226 sensor data
+
+---- 549 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.52 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 2035 ms
+Failed to read INA226 sensor data
+
+---- 550 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 2035 ms
+Failed to read INA226 sensor data
+
+---- 551 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 2035 ms
+Failed to read INA226 sensor data
+
+---- 552 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.53 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 3164 ms
+Failed to read INA226 sensor data
+
+---- 553 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.64 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 3164 ms
+Failed to read INA226 sensor data
+
+---- 554 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.07 hPa, Humidity: 45.81 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1974 ms
+Failed to read INA226 sensor data
+
+---- 555 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.67 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 35, Interval: 1680 ms
+Failed to read INA226 sensor data
+
+---- 556 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.19 hPa, Humidity: 45.68 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 73, Interval: 716 ms
+Failed to read INA226 sensor data
+
+---- 557 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.69 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 73, Interval: 716 ms
+Failed to read INA226 sensor data
+
+---- 558 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.68 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 73, Interval: 2368 ms
+Failed to read INA226 sensor data
+
+---- 559 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.66 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 83, Interval: 432 ms
+Failed to read INA226 sensor data
+
+---- 560 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.09 hPa, Humidity: 45.59 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 422 ms
+Failed to read INA226 sensor data
+
+---- 561 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.57 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 422 ms
+Failed to read INA226 sensor data
+
+---- 562 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.58 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 1961 ms
+Failed to read INA226 sensor data
+
+---- 563 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 1961 ms
+Failed to read INA226 sensor data
+
+---- 564 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 1961 ms
+Failed to read INA226 sensor data
+
+---- 565 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 138, Interval: 3012 ms
+Failed to read INA226 sensor data
+
+---- 566 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 82, Interval: 805 ms
+Failed to read INA226 sensor data
+
+---- 567 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.19 hPa, Humidity: 45.60 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 568 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.55 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 414 ms
+Failed to read INA226 sensor data
+
+---- 569 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.12 hPa, Humidity: 45.51 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 516 ms
+Failed to read INA226 sensor data
+
+---- 570 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.54 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 881 ms
+Failed to read INA226 sensor data
+
+---- 571 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.50 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 113, Interval: 881 ms
+Failed to read INA226 sensor data
+
+---- 572 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.46 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 68, Interval: 1543 ms
+Failed to read INA226 sensor data
+
+---- 573 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.40 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1726 ms
+Failed to read INA226 sensor data
+
+---- 574 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.36 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1726 ms
+Failed to read INA226 sensor data
+
+---- 575 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.34 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.52 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1559 ms
+Failed to read INA226 sensor data
+
+---- 576 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1559 ms
+Failed to read INA226 sensor data
+
+---- 577 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1780 ms
+Failed to read INA226 sensor data
+
+---- 578 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.16 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 1126 ms
+Failed to read INA226 sensor data
+
+---- 579 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 38, Interval: 831 ms
+Failed to read INA226 sensor data
+
+---- 580 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1020 ms
+Failed to read INA226 sensor data
+
+---- 581 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1020 ms
+Failed to read INA226 sensor data
+
+---- 582 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.19 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 2071 ms
+Failed to read INA226 sensor data
+
+---- 583 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 2071 ms
+Failed to read INA226 sensor data
+
+---- 584 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.17 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.45 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1871 ms
+Failed to read INA226 sensor data
+
+---- 585 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.15 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 53, Interval: 1871 ms
+Failed to read INA226 sensor data
+
+---- 586 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.18 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 606 ms
+Failed to read INA226 sensor data
+
+---- 587 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.10 hPa, Humidity: 45.32 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 72, Interval: 405 ms
+Failed to read INA226 sensor data
+
+---- 588 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.15 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 58, Interval: 1342 ms
+Failed to read INA226 sensor data
+
+---- 589 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.30 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.01 g
+MAG: X: -0.51 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1194 ms
+Failed to read INA226 sensor data
+
+---- 590 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.11 hPa, Humidity: 45.31 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 84, Interval: 711 ms
+Failed to read INA226 sensor data
+
+---- 591 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.27 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 84, Interval: 711 ms
+Failed to read INA226 sensor data
+
+---- 592 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.08 hPa, Humidity: 45.29 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 50, Interval: 1691 ms
+Failed to read INA226 sensor data
+
+---- 593 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.13 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.53 gauss
+GPS: Has Fix: No
+PULSE: BPM: 44, Interval: 1372 ms
+Failed to read INA226 sensor data
+
+---- 594 s | ARMED ----
+Temperature: 22.80 C, Pressure: 1001.08 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.46 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 44, Interval: 1372 ms
+Failed to read INA226 sensor data
+
+---- 595 s | ARMED ----
+Temperature: 22.81 C, Pressure: 1001.19 hPa, Humidity: 45.28 %
+Acceleration: X: -0.02 g, Y: -0.03 g, Z: 1.02 g
+MAG: X: -0.52 gauss, Y: -0.47 gauss, Z: -0.54 gauss
+GPS: Has Fix: No
+PULSE: BPM: 43, Interval: 444 ms
+Failed to read INA226 sensor data
