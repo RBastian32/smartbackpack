@@ -17,6 +17,21 @@ I wrote this firmware for our senior design project; my teammates worked on othe
 
 Each sensor runs in its own FreeRTOS task, alongside a display task and the command handler.
 
+## Parts list
+
+| Part | What it does | Module |
+|---|---|---|
+| ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-2) | Main controller | Espressif |
+| BME280 | Temperature, humidity and pressure | Adafruit 2652 |
+| LSM6DSOX + LIS3MDL | Accelerometer, gyroscope and magnetometer | Adafruit 4517 |
+| INA226 | Supply voltage, current and power (0.01 ohm shunt) | |
+| PA1616D GPS | Position over UART | Adafruit 5440 |
+| PulseSensor | Analog heart-rate sensor | |
+| ST7735R 1.8" TFT, 160x128 | Color display | Adafruit 358 |
+| DRV8833 | H-bridge driving the lock motor | |
+| DC lock motor | Locks and unlocks the bag | |
+| SFM-27 | Active buzzer for the alarm | |
+
 ## Hardware
 
 | Part | Interface | ESP32-S3 pins |
